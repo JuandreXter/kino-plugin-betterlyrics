@@ -1,0 +1,50 @@
+{
+  "id": "better-lyrics",
+  "name": "Better Lyrics",
+  "version": "1.0.0",
+  "apiVersion": 19,
+  "entry": "plugin.js",
+  "author": "JuandreXter",
+  "description": "Letras sincronizadas de Better Lyrics para el reproductor de musica de Kino.",
+  "homepage": "https://github.com/JuandreXter/kino-plugin-betterlyrics",
+  "hosts": [
+    "api.betterlyrics.org"
+  ],
+  "fetchHosts": "any",
+  "capabilities": [
+    "lyrics"
+  ],
+  "settings": [
+    {
+      "key": "apiKey",
+      "type": "password",
+      "label": "Clave de API de Better Lyrics",
+      "labelEn": "Better Lyrics API key",
+      "hint": "Opcional. Solo se usa para canciones que no estan en cache.",
+      "hintEn": "Optional. Only used for songs that are not cached."
+    },
+    {
+      "key": "donate",
+      "type": "section",
+      "label": "Donar",
+      "labelEn": "Donate",
+      "hint": "Elige método de pago",
+      "hintEn": "Choose a payment method"
+    },
+    {
+      "key": "donate_kofi",
+      "type": "link",
+      "label": "Ko-fi",
+      "labelEn": "Ko-fi",
+      "url": "https://ko-fi.com/JuandreXter"
+    },
+    {
+      "key": "donate_mp",
+      "type": "link",
+      "label": "MercadoPago",
+      "labelEn": "MercadoPago",
+      "url": "https://link.mercadopago.com.co/juandrexterplugins"
+    }
+  ],
+  "creator": "JuandreXter"
+}

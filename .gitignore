@@ -1,0 +1,8 @@
+.kino-storage.json
+.kino-cookies.json
+.kino-secrets.json
+.kino-shared.json
+.kino-notices.json
+sdk/config.json
+node_modules/
+coverage/

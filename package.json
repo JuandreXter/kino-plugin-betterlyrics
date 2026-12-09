@@ -1,0 +1,16 @@
+{
+  "name": "better-lyrics-kino-plugin",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Kino lyrics plugin backed by the Better Lyrics API",
+  "author": "JuanDEVYT",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/plugin.test.mjs",
+    "validate": "node sdk/validate.mjs ."
+  }
+}
