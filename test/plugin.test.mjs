@@ -97,7 +97,7 @@ test.afterEach(() => {
 });
 
 test("manifest declares the lyrics capability and the requested any-host permission", () => {
-  assert.equal(manifest.apiVersion, 19);
+  assert.equal(manifest.apiVersion, 20);
   assert.deepEqual(manifest.capabilities, ["lyrics"]);
   assert.equal(manifest.entry, "plugin.js");
   assert.equal(manifest.fetchHosts, "any");

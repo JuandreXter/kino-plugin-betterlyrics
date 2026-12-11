@@ -595,3 +595,8 @@ async function fetchLrcRed(song, timeoutMs) {
     return null;
   }
 }
+
+// Protocol door: lets other plugins (e.g. YouTube Music) call JuanLyrics directly.
+export async function proto_lyrics_lyrics(arg) {
+  return await lyrics(arg);
+}
