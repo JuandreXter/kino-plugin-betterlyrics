@@ -1,4 +1,4 @@
-// TypeScript declarations for Kino plugins (apiVersion 1 to 20; 20 adds the visualBrowser manifest key (kino.visualBrowser.open: a web window the person sees and drives, on the plugin's own hosts, to sign in or finish a step) and the plugin protocol (the manifest's provides and consumes blocks and kino.plugins.call: one plugin uses the doors another opens, through Kino); 19 adds the lyrics capability (the lyrics(query) export: a song's time-synced or plain lyrics for the music player's overlay); 18 adds the app themes (go.useTheme, go.setExperience, appThemes with price, experience and logo); 17 adds the stats operation of the library capability (kino.library.stats, a month's totals and top titles); 16 adds the coins capability (kino.coins: the person's Kino coins balance, and giving one coin for a post); 15 adds the identity capability (kino.identity.telegram: a per-plugin pseudonym of the person and the signed token that proves it), the notifications capability (kino.notifications: notices in the Home bell), library episodes (the latest season and episode of a watched series) and the pluginStore capability (the plugin is a source of plugins for Kino's store: storeSync, and storeList and storeSearch for a live store); 14 adds the screen capability (screen, screenEvent and the manifest's screen block: a full-screen canvas the plugin builds), library, playerPanelTab, playerControl, room (kino.room, a mailbox hosted on the person's device over the Internet), schedule (background jobs: the manifest's jobs and the job export) and the manifest's enhancements; 13 adds the socket capability (kino.ws, outbound WebSockets) and the byteSource capability (a stream whose bytes the plugin serves through its read export) and the storageLarge capability (a 16 MiB kino.storage for a plugin that keeps a catalog) and the catalog capability (kino.catalog, a searchable SQLite catalog of up to 100,000 items per plugin in a 64 MiB file) and the qrScan capability (kino.qr.scan, the phone's camera scanner for a QR code) and the settings form's qr setting (a QR whose text settingsStatus gives, refreshed every refreshMs) and the kino.crypto operations aesIge, modPow, gunzip, convert and aesIgeVerify and the imageSource capability (a poster, backdrop, still or hero image the plugin serves through its image export, KinoImageRef); 12 adds the syncProvider capability (syncPull, syncPush, syncStatus and the manifest's sync block); 11 adds the externalResolve capability (a stream's `external` hand-off to a resolver app, the manifest's externalResolver) and, from Kino 0.9.66, a stream's advisory `media` and its `portable` universal copy; 10 adds the playlists capability; 9 adds the player panel (panel, panelAction, playerEvent, the manifest's panel and settingsLayout), fetchHosts "any" for hand-written plugins, English setting texts and kino.meta by title; 8 adds the audio item kinds music and podcast; 7 adds tracking and segments; apiVersion 5 only adds the manifest's signature, 6 the plain-plugin SDK: typed and larger secrets, migrate, signed streams, the settings form, debug, telemetry, section, categories, theme and scopedSearch). Reference them from plugin.js
+// TypeScript declarations for Kino plugins (apiVersion 1 to 37; 37 adds kino.theme.applyFromUrl / applyFromImage (set an image as the person's Kino theme from a press, behind Kino's own sheet) and startAtMs on a live channel stream (Kino 0.9.96); 36 adds the video screen node; 35 adds the homeWidget capability (the widget export: a few titles for Kino's home-screen widget on the phone; Kino 0.9.94) and, additively (no plugin needs to declare 35; Kino 0.9.94), the screen context's insets and caps (the safe area in dp and what this Kino draws: "immersive", "focusDetails", "focusLogo"), the root Scaffold's immersive (no Kino bar, edge to edge, Kino's own floating Close), focusData and focusSlot (Kino swaps a screen's backdrop, title, subtitle and play button when D-pad focus moves, with no call to you; and its title's logo picture instead of the title text, `caps.includes("focusLogo")`), go.addShortcut (go: { addShortcut: true }: Android's launcher is asked to pin a shortcut to your own plugin on the phone's home screen, from the person's own tap), kino.plugins in a scheduled job (call, callAll and providers to the doors the plugin consumes, each one of the run's requests) and go.episode (go: { episode: { origin, ref, season, episode, id?, title?, adult? } }: one chapter of another plugin's series, from a screen tap or a bell notice, played in that plugin); 34 adds the resolver role (a consumes entry by role: "resolver" reaches whichever installed plugin opens the standard resolver door, and a Stream may hand over a video server's page as embed instead of a url); 33 adds go.applyImageTheme (a screen offers the person an image as their Kino theme, behind Kino's own confirmation sheet; Kino 0.9.93); 32 adds the queue capability (a music or podcast plugin keeps the person's play queue going: Kino asks its optional upNext export when the queue runs out, and it edits what comes next from the person's own presses; a plain consent line and a switch in Ajustes; only beside resolve); 31 adds plugin federation (a consumes entry by author, kino.plugins.callAll and kino.plugins.providers, and a screen card's origin: Kino opens and plays it in the plugin that found it); 30 adds the manifest's setup block (a setup step Kino runs and shows: the setupStatus and setupRun exports); 29 adds the relinkTelegram screen go (go: { relinkTelegram: true }: Kino's own "Reautenticar Telegram" screen, where the person re-validates this device with their Telegram account, for an identity plugin whose sign-in failed because this device has no Telegram validation; honoured on the person's own tap only); 28 adds the vault capability (kino.vault.get(): your plugin's own sealed secret from the Kino secrets vault; requires identity); 27 adds the clockLive stream field (KinoStream.clockLive: a clock-enumerated sliding-window live HLS feed Kino synthesizes itself on its local proxy, for live from an open CDN whose segment URLs are enumerable by a media clock; capability-free, live only); 26 adds to appThemes the painted surfaces, gloss, layout, assets, background image and font; 25 lets a stream's `subtitles` entry carry its own decrypted `text` (with `format`) instead of a `url` (Kino 0.9.86, provisional); 24 lets a stream's `drm` be a list of options and adds the `clearkey` type (Kino 0.9.85, provisional); 23 adds the playerSlot capability (up to three small elements in the top-right corner of the TV player: the playerSlot and playerSlotAction exports and the manifest's slot block); 22 adds the progress capability (kino.progress: how far along the person is in something that is not a video, kept by Kino and read back with `kino.progress.list`; Kino draws nothing from it, the plugin builds its own shelf); 21 adds the files capability (kino.files: files on the person's device, picked by the person, read by ranges and played through a kino-file: address); 20 adds the visualBrowser manifest key (kino.visualBrowser.open: a web window the person sees and drives, on the plugin's own hosts, to sign in or finish a step) and the plugin protocol (the manifest's provides and consumes blocks and kino.plugins.call: one plugin uses the doors another opens, through Kino); 19 adds the lyrics capability (the lyrics(query) export: a song's time-synced or plain lyrics for the music player's overlay); 18 adds the app themes (go.useTheme, go.setExperience, appThemes with price, experience and logo); 17 adds the stats operation of the library capability (kino.library.stats, a month's totals and top titles); 16 adds the coins capability (kino.coins: the person's Kino coins balance, and giving one coin for a post); 15 adds the identity capability (kino.identity.telegram: a per-plugin pseudonym of the person and the signed token that proves it), the notifications capability (kino.notifications: notices in the Home bell), library episodes (the latest season and episode of a watched series) and the pluginStore capability (the plugin is a source of plugins for Kino's store: storeSync, and storeList and storeSearch for a live store); 14 adds the screen capability (screen, screenEvent and the manifest's screen block: a full-screen canvas the plugin builds), library, playerPanelTab, playerControl, room (kino.room, a mailbox hosted on the person's device over the Internet), schedule (background jobs: the manifest's jobs and the job export) and the manifest's enhancements; 13 adds the socket capability (kino.ws, outbound WebSockets) and the byteSource capability (a stream whose bytes the plugin serves through its read export) and the storageLarge capability (a 16 MiB kino.storage for a plugin that keeps a catalog) and the catalog capability (kino.catalog, a searchable SQLite catalog of up to 100,000 items per plugin in a 64 MiB file) and the qrScan capability (kino.qr.scan, the phone's camera scanner for a QR code) and the settings form's qr setting (a QR whose text settingsStatus gives, refreshed every refreshMs) and the kino.crypto operations aesIge, modPow, gunzip, convert and aesIgeVerify and the imageSource capability (a poster, backdrop, still or hero image the plugin serves through its image export, KinoImageRef); 12 adds the syncProvider capability (syncPull, syncPush, syncStatus and the manifest's sync block); 11 adds the externalResolve capability (a stream's `external` hand-off to a resolver app, the manifest's externalResolver) and, from Kino 0.9.66, a stream's advisory `media` and its `portable` universal copy; 10 adds the playlists capability; 9 adds the player panel (panel, panelAction, playerEvent, the manifest's panel and settingsLayout), fetchHosts "any" for hand-written plugins, English setting texts and kino.meta by title; 8 adds the audio item kinds music and podcast; 7 adds tracking and segments; apiVersion 5 only adds the manifest's signature, 6 the plain-plugin SDK: typed and larger secrets, migrate, signed streams, the settings form, debug, telemetry, section, categories, theme and scopedSearch). Reference them from plugin.js
 // with `/// <reference path="./kino.d.ts" />` for editor help; Kino itself runs plain JavaScript.
 // The numbers in the comments come from contract.json, which is authoritative. The app checks that
 // every `kino` member declared here exists in its runtime and nothing else does (KinoDtsTest).
@@ -182,20 +182,49 @@ interface KinoEpisodes {
   seasons?: KinoSeason[];
 }
 
+/**
+ * One DRM option of a stream's `drm`. Widevine fetches its license from `licenseUrl` (apiVersion 2).
+ * ClearKey (apiVersion 24) has no license server: `keys` maps a key id to its key, each exactly 32 hex
+ * digits (a key id may be a dashed UUID), at most 8 pairs; a pair that is not valid is dropped.
+ */
+type KinoDrm =
+  | { type: "widevine"; licenseUrl: string; licenseHeaders?: Record<string, string> }
+  | { type: "clearkey"; keys: Record<string, string> };
+
 interface KinoStream {
+  /**
+   * apiVersion 37, LIVE CHANNELS ONLY: where playback starts, in ms (1 to 86400000), for a channel whose manifest is a finite VOD
+   * (a 24/7 loop). Kept on every re-resolve after a cut; out of range or not a whole number, ignored (the live edge).
+   */
+  startAtMs?: number;
   /**
    * https on a declared host (http only on one declared `insecureHttp`), or the person's own server exactly as typed.
    * A live channel's stream of a plugin approved for `"liveStreamHosts": "any"` may be on any public host, http or https.
-   * Ignored when `external` is given instead (apiVersion 11): then `url` may be omitted or left empty.
+   * Ignored when `external` is given instead (apiVersion 11): then `url` may be omitted or left empty. Left out or empty when
+   * `embed` hands a video server's page to the installed resolver (apiVersion 34).
    */
   url: string;
+  /**
+   * apiVersion 34 (or `enhancements["34"]`): instead of a playable `url`, a video server's page (http or https) Kino gives to the
+   * installed resolver plugins (any plugin that opens the standard `resolver` door). With both, `url` plays. Your `subtitles`,
+   * `audioTracks`, `durationMs`, `skip`, `label` and `media` are kept; drm, signing, alternatives, alternateHosts, external and
+   * portable are not read with it.
+   */
+  embed?: string;
+  /** apiVersion 34: the page that linked to `embed`, handed to the resolver with it. */
+  referer?: string;
   mime?: string;
   /**
    * Sent with every request the player makes for this stream (and, for a plugin that declares the
    * `download` capability, with the request that saves it to the device). At most 20.
    */
   headers?: Record<string, string>;
-  subtitles?: { lang: string; url: string; format?: "vtt" | "srt" }[];
+  /**
+   * Side subtitle tracks, at most 30. Each is a `url` (checked like the video's) or, apiVersion 25, your own decrypted `text`
+   * with a `format` of "vtt" or "srt" and no `url`: at most 2,000,000 bytes (UTF-8); with no `format`, or over the limit, the
+   * entry is dropped. An entry with both keeps only the `text`.
+   */
+  subtitles?: KinoStreamSubtitle[];
   /**
    * Separately-hosted audio tracks (a dub, an alternate mix), at most 8: Kino plays your video with
    * each merged in as its own track, offered and auto-picked by the person's audio-language
@@ -219,8 +248,15 @@ interface KinoStream {
    * Kino negotiates Widevine at security level L3 (software), and only when the device confirms L3:
    * the license server must allow it. `audioTracks` next to `drm` are played clear (no license for
    * them): plain, unencrypted files only.
+   *
+   * apiVersion 24: `drm` may also be a list of options, best first (at most 4; a wrong entry is dropped,
+   * a list with none usable refuses the stream), and a block may be ClearKey (no license server). Kino
+   * uses the first option the device supports. On a phone that really has Widevine L1 (never a TV, never
+   * a live channel), and only when the license is refused because it demands output protection L3 cannot
+   * give, Kino plays the title again at L1 on a surface without zoom or forced ratio; the plugin does
+   * nothing. Any other DRM failure moves to the next option.
    */
-  drm?: { type: "widevine"; licenseUrl: string; licenseHeaders?: Record<string, string> };
+  drm?: KinoDrm | KinoDrm[];
   /**
    * apiVersion 6: `"request"` makes Kino sign every playlist and segment request of this stream with your
    * `sign()` export, right before sending it, through a local proxy. HLS only (an HLS `mime` or a `.m3u8`
@@ -303,6 +339,94 @@ interface KinoStream {
    * stream is likely not playable as it is. See the External Source Resolver guide.
    */
   portable?: { url: string; mime?: "application/x-mpegURL" | "application/vnd.apple.mpegurl" };
+  /**
+   * apiVersion 27, `live` streams only, capability-free: a sliding-window live HLS feed whose MPEG-TS/fMP4 segment URLs
+   * are enumerable from a media clock, so Kino SYNTHESIZES the `.m3u8` itself on its own local proxy and recomputes the
+   * window on every player playlist-refresh -- WITHOUT any plugin call while it plays and without ever fetching a
+   * playlist from the CDN. Every specific (CDN template, channel code, duration lattice, clock, anchor, window) is
+   * plugin-supplied data, so ANY plugin uses it with ITS own CDN; nothing is hardcoded. The player then downloads the
+   * segments the synthesized playlist lists straight from the CDN (each viewer from its own IP).
+   *
+   * When `clockLive` is present `url` is IGNORED (as with `external`), and so are `alternatives`, `audioTracks`,
+   * `durationMs`, `skip` and `expiresInSeconds` (a clock window has no single URL, fixed length or expiry); a `drm`,
+   * `signing` or `external` beside it refuses the stream. Valid ONLY on a `live` stream (resolve() of a `live` item, or an
+   * inline liveChannels[].stream); on any other stream Kino ignores the field, so an empty `url` is refused. `headers` and
+   * `subtitles` still apply to every synthesized request. Each concrete segment URL (after substitution) is checked exactly
+   * like `url` against the plugin's live host grant (`liveStreamHosts: "any"` -- which needs `channels` -- or
+   * `streamHosts: "any"`, or a declared host; never the LAN). Kino reads the field only when the plugin's FEATURE
+   * apiVersion is 27 or more (`kino.pluginApiVersion`): a plugin that keeps a lower base adds `"enhancements": { "27": {} }`.
+   * An older Kino ignores `clockLive` and, finding `url` empty, refuses the stream: send a real `url` beside it, or send
+   * `clockLive` only when `kino.pluginApiVersion >= 27`.
+   */
+  clockLive?: KinoClockLive;
+}
+
+/**
+ * apiVersion 27: the parameters Kino needs to synthesize a clock-enumerated live HLS playlist (see `KinoStream.clockLive`).
+ * Kino computes, for wall-clock `now`: `D(k) = Σ_{i<k} grid[(firstStep+i) mod grid.length]` (the media-ms from the anchor
+ * segment to the k-th one after it; `k<0` walks the lattice backward); that segment's number (its `{seg}`) is
+ * `anchor.s + D(k)` and it begins at wall time `anchor.t + D(k)·(1000/rate)`; the live segment is the last one begun by
+ * `now`; the emitted window is the `count` segments ending `behind` segments before it, each line
+ * `#EXTINF:grid[phase]/1000`, `#EXT-X-MEDIA-SEQUENCE` a monotonic per-segment ordinal, `#EXT-X-TARGETDURATION =
+ * ceil(max(grid)/1000)`, no `#EXT-X-ENDLIST`. Kino replaces the predicted edge with the one it probes (`reanchor`).
+ * Parts that could mislocate the window or fetch an unintended URL REFUSE the stream (bad `grid`, `template` without `{seg}`,
+ * an unknown placeholder, a bad `anchor`, a host-rule failure); tuning knobs (`rate`, `reanchor`, `window`, `segWidth`,
+ * `firstStep`) are clamped or defaulted silently, never refusing.
+ */
+interface KinoClockLive {
+  /**
+   * The segment-URL template. `{seg}` (the integer segment number: its start on the media clock, in ms, so consecutive
+   * segments differ by their `grid` step) is REQUIRED and may repeat; `{mc}` (the `mediaCode`) is optional and may
+   * repeat. e.g. `"https://cdn.example.com/live/{mc}/{mc}_{seg}.ts"`. At most 2048 characters. No `{seg}`,
+   * or any other `{…}` placeholder, REFUSES the stream (a typo must never be fetched literally).
+   */
+  template: string;
+  /**
+   * Substituted for every `{mc}`. Required when the template uses `{mc}`, ignored otherwise. Pattern
+   * `^[A-Za-z0-9._~-]{1,128}$` (the live-channel code shape: a safe token, never a slash, path segment or host, so it
+   * cannot inject a new host or traverse the path).
+   */
+  mediaCode?: string;
+  /**
+   * The repeating lattice of per-segment durations in ms, e.g. `[4004, 6006]`: a segment at lattice-phase `p` lasts
+   * `grid[p]` ms and the phase advances `p → (p+1) mod grid.length` each segment. 1 to 16 entries, each a finite integer
+   * in 200..60000, with a positive sum. A missing, empty or bad grid REFUSES the stream (the `#EXTINF` durations and the
+   * valid segment numbers would be unknowable).
+   */
+  grid: number[];
+  /**
+   * Media-clock speed: ms of media advanced per 1000 ms of wall clock. Default 1000 (realtime); clamped to 500..2000.
+   * Lets the window track real time when `Σ grid` is not an exact multiple of a second (e.g. the NTSC 1001/1000 drift that
+   * makes `[4004, 6006]` sum to 10010). A value that is not a whole number reads as the default.
+   */
+  rate?: number;
+  /**
+   * Pins the clock to the segment lattice: at wall-clock epoch `t` (ms, UTC) the segment numbered `s` begins, sitting at
+   * lattice-phase `firstStep` (0-based index into `grid`, default 0). `t` and `s` are REQUIRED; a missing or bad anchor
+   * REFUSES the stream (the live edge cannot be located). `firstStep` out of range reads as 0.
+   */
+  anchor: { t: number; s: number; firstStep?: number };
+  /**
+   * Robustness: instead of trusting the clock blindly, Kino pins the live edge on real segment URLs before the channel
+   * plays (no segment answering: the channel is not available) and again every `everySec` seconds, to absorb device↔CDN
+   * clock skew and keep latency honest. Each search starts at the predicted edge (two probes when the clock is right) and
+   * may reach `4 × probeSpan` segments each way, never fewer than 16. Without the object Kino uses the defaults. Both are
+   * clamped, never refusing: `everySec` 60..21600 (default 1200, every 20 minutes), `probeSpan` 0..12 (default 4; any
+   * value up to 4 reaches ±16 segments).
+   */
+  reanchor?: { everySec?: number; probeSpan?: number };
+  /**
+   * The sliding window Kino emits: `count` segments ending `behind` segments before the computed live edge (a latency
+   * cushion against half-written newest segments). `count` default 6 (clamped 2..20), `behind` default 3 (clamped 0..20),
+   * never refusing. Kino may list more than `count` (at most 20) so the player can start safely behind the edge, and
+   * while a probe confirmed the edge in the last 25 minutes the window ends at most 1 segment before it.
+   */
+  window?: { count?: number; behind?: number };
+  /**
+   * Optional zero-pad width for `{seg}` (0..12, default 0 = no padding) so `{seg}` renders e.g. `"000042"` when the CDN
+   * names segments with fixed-width indices. A value out of range is clamped; one that is not a whole number reads as 0.
+   */
+  segWidth?: number;
 }
 
 /**
@@ -752,12 +876,79 @@ interface KinoPanelAnswer {
   pause?: boolean;
 }
 
-/** What `playerEvent` is told. `failed` carries `kind`; `copyChanged` carries `automatic`, `label` and, after an automatic change, the last copy's failure `kind`. */
+/**
+ * What `playerEvent` is told. `failed` carries `kind`; `copyChanged` carries `automatic`, `label` and, after an automatic change, the last copy's failure `kind`.
+ * apiVersion 32, with the `queue` capability: `trackChanged` carries `track` (the new current entry, as `kino.player.queue.list()` shows it)
+ * and `index` (how many tracks are before it); `queueChanged` carries `reason`, `upcoming` and `history` (the two counts: read the queue
+ * with `list()`). They also arrive while no player screen is shown (screen off, the mini player), then with a headless context
+ * (see [KinoQueueHeadlessContext]).
+ */
 interface KinoPlayerEvent {
-  type: "started" | "paused" | "resumed" | "ended" | "failed" | "copyChanged";
+  type: "started" | "paused" | "resumed" | "ended" | "failed" | "copyChanged" | "trackChanged" | "queueChanged";
   kind?: string;
   label?: string;
   automatic?: boolean;
+  /** `trackChanged` (apiVersion 32). */
+  track?: KinoQueueEntry;
+  /** `trackChanged`: how many tracks are before `track` (the history's size). */
+  index?: number;
+  /** `queueChanged` (apiVersion 32): why the queue changed. */
+  reason?: "added" | "removed" | "moved" | "cleared" | "playAt" | "upNext";
+  /** `queueChanged`: how many tracks are upcoming now. */
+  upcoming?: number;
+  /** `queueChanged`: how many tracks are in the history now. */
+  history?: number;
+}
+
+/**
+ * The context of a `trackChanged` or `queueChanged` `playerEvent` while no player screen is shown (apiVersion 32): Kino's own
+ * background call, with no position and no player block, no press (a `kino.player.queue` write from it is refused) and an answer
+ * that is dropped. With a player screen the event gets the usual [KinoPanelContext].
+ */
+interface KinoQueueHeadlessContext {
+  headless: true;
+  /** The ref of the track playing. */
+  ref: string;
+  kind: "episode";
+  playing: true;
+  features: string[];
+}
+
+/** What Kino hands `upNext` (apiVersion 32, capability "queue"): the track playing and the queue, as `list()` answers it (a window, with the totals). */
+interface KinoUpNextRequest {
+  current: KinoQueueEntry;
+  queue: KinoQueueState;
+}
+
+/**
+ * One title of `widget()`'s answer (apiVersion 35, capability "homeWidget"): `title` 1 to 60 characters, `subtitle` 1 to 60, `ref` 1 to 4096
+ * (your own ref, as every card carries it), `kind`, `image` an https address (at most 2048 characters) on a host your plugin declares in
+ * `hosts` (Kino downloads it under your host rules and shrinks it to 240 x 360 px), `backdrop` a wide picture (16:9) under the same rules
+ * (shrunk to 640 x 360 px; the slider draws it full width, centre-cropped, and falls back to `image` when there is none), `id` a card id (default: its place in the list).
+ * An item that breaks a rule is dropped.
+ */
+interface KinoWidgetItem {
+  title: string;
+  subtitle?: string;
+  image?: string;
+  /** A wide https picture on a host your plugin declares: the slider draws it full width. Missing: `image` is used. */
+  backdrop?: string;
+  ref: string;
+  kind: "movie" | "series" | "live" | "music" | "podcast";
+  id?: string;
+  /** `true` is always dropped: the widget never shows 18+ content (the launcher is outside Kino's 18+ lock). */
+  adult?: boolean;
+}
+
+/** What `widget()` answers: the heading (1 to 40 characters; the plugin's name stands in for a missing or longer one) and at most 6 titles. */
+interface KinoWidgetAnswer {
+  title?: string;
+  items: KinoWidgetItem[];
+}
+
+/** What `upNext` answers: the tracks to append at the end of the queue. At most 50 are kept; null, none or no usable track is an empty answer. */
+interface KinoUpNextAnswer {
+  tracks: KinoQueueTrack[];
 }
 
 /**
@@ -852,13 +1043,123 @@ interface KinoManifestScreen {
 }
 
 /**
+ * The manifest's `slot` block (apiVersion 23, contract.json `playerSlot`): the elements the `playerSlot` capability draws in the
+ * top-right corner of the TV player (never on a phone). It and the capability need each other. 1 to 3 elements; at most 3 are on
+ * screen in all, across every plugin (`fixed` first, then the `overlay` ones, in the person's plugin order). The count, kinds and
+ * modes are fixed here: `playerSlot` answers may change content only. A plugin with a `fixed` element shows a red consent line
+ * ("Mostrará algo suyo de forma permanente en el reproductor mientras ves un video"), asked again by an update that adds one.
+ * It may be a plugin's only capability: it plays nothing, so it needs neither `resolve` nor `search`.
+ */
+interface KinoManifestSlot {
+  elements: KinoSlotElement[];
+}
+
+/** One declared element: `id` is lowercase letters, digits, `-` or `_`, starting with a letter, 1 to 24 characters, unique in the block. */
+interface KinoSlotElement {
+  id: string;
+  /** What it shows; the answer for this id must be of this kind or it is dropped. */
+  kind: "text" | "icon" | "image" | "button";
+  /** `overlay` shows with the controls (VOD) or the channel card (live); `fixed` holds its place all the time and asks the person's approval. */
+  mode: "overlay" | "fixed";
+}
+
+/**
+ * The context of `playerSlot(context)` and of `playerSlotAction({ id, context })`: the player panel's context for the title playing
+ * plus `live`. The title's own plugin gets the panel's whole context (`kind`, `ref`, `title`, ids, position, its saved values...) with
+ * `live: false`; another plugin gets the contributed-panel one (`foreign: true`, an opaque `ref`, `source`); on an En vivo channel the
+ * provider confirmed, the live panel's (`kind: "live"`, `channel`...) with `live: true`. For a title that reaches no other plugin (18+,
+ * something no plugin owns, a title Kino cannot confirm) and a live channel Kino cannot confirm, the **bare** context:
+ * only `live`, `foreign: true`, `device`, `lang` and `features` -- **no `kind`**, not even movie or series. Read `live` and `lang`
+ * (such as "es-CO"); treat everything else as possibly missing.
+ */
+interface KinoSlotContext {
+  live: boolean;
+  foreign?: boolean;
+  device: string;
+  lang: string;
+  features?: string[];
+  /** Absent in the bare context. */
+  kind?: string;
+  [field: string]: unknown;
+}
+
+/**
+ * One filled element in a `playerSlot` answer. `id` is a declared element; the other field(s) must match its `kind` -- `text` for a text
+ * (a string; newlines split lines; at most 2 lines are kept, 2000 characters), `icon` (one of Kino's icon names) for an icon, `image`
+ * (an https address on a public host) for an image, `label` (at most 40 characters) and/or `icon` for a button. Anything else is
+ * dropped, not repaired; a repeated id keeps the first valid item.
+ */
+type KinoSlotItem = KinoSlotNudge & (
+  | { id: string; text: string; size?: KinoSlotTextSize; weight?: KinoSlotTextWeight; color?: string; background?: string }
+  | { id: string; icon: string }
+  | { id: string; image: string }
+  | { id: string; label?: string; icon?: string });
+
+/** A text's weight: Inter 200, 300, 400, 500, 600 or 700 for every line (absent: Kino's own, the first line Medium and the next Regular). */
+type KinoSlotTextWeight = "extralight" | "light" | "normal" | "medium" | "semibold" | "bold";
+
+/** A text's size: 12, 14 (the default), 18 or 24 sp. */
+type KinoSlotTextSize = "small" | "normal" | "large" | "xlarge";
+
+/**
+ * Any slot item may carry a nudge from its place in the row, in whole dp: `left` moves it right (negative: left), `top` moves it
+ * down (negative: up). Clamped to -400..200 and -40..300; anything that is not a number counts as 0.
+ *
+ * A `text` may also set `color` (the letters) and `background` (the pill), each "#RRGGBB" or "#RRGGBBAA". An invalid field is
+ * ignored on its own. The letters never get less than half opacity, a `color` under 2:1 contrast against an opaque pill (or Kino's
+ * dark one when there is no `background`) is dropped, and Kino's white letters turn black on a light opaque pill. A `background`
+ * with alpha 0 draws no pill.
+ */
+interface KinoSlotNudge { left?: number; top?: number }
+
+/**
+ * What `playerSlot(context)` returns. Kino keeps the items in declared order. If the answer is not an object with an `items` list the
+ * last good frame stays (none the first time). Until the first good answer a failed call is retried every 5 s, at most 4 times.
+ * Calls run unattended and never count toward "No responde".
+ * With no "No responde" breaker for refreshes, a plugin that keeps timing out after its first frame is called again every `refreshMs` plus up to about 5 s.
+ * Kino makes no call while it is in the background. A `fixed` slot's approval never carries over from a peer device or a backup: it is asked on each device.
+ */
+interface KinoSlotAnswer {
+  items: KinoSlotItem[];
+  /**
+   * Call `playerSlot` again this many ms after the last call ended: raised to 2000 and lowered to 60000. Absent (or not a number):
+   * never again.
+   */
+  refreshMs?: number;
+}
+
+/** What `playerSlotAction` receives when the person presses a declared button on screen (OK on the remote). */
+interface KinoSlotActionEvent {
+  /** The pressed element's id. */
+  id: string;
+  context: KinoSlotContext;
+}
+
+/**
+ * What `playerSlotAction` returns; `null` or `{}` does nothing. `player` is an ordinary `KinoPlayerAction`, read by the panel's own
+ * reader and sifted as a press (the plugin of the title playing keeps its fields; any other plugin only `seekToMs`, or with the approved
+ * `playerControl` capability `seekToMs`, `pause` and `speed`), then through Kino's gate. On a live channel a plugin always counts as
+ * another one and `seekToMs`, `seekStepMs`, `speed`, `skip`, `markers` and `autoNext` are dropped, so only `pause` can survive, and only
+ * with the approved `playerControl` capability (which a plugin with only `playerSlot` cannot declare: it needs a `panel`).
+ */
+interface KinoSlotActionAnswer {
+  /**
+   * `true` opens this plugin's player panel (it needs a `panel` block or a contributed tab). If the panel is already open it is
+   * not switched to your tab. On an En vivo channel it only has an effect when the channel's player offers plugin panel tabs;
+   * otherwise (for example an own M3U channel) it is ignored and logged.
+   */
+  openPanel?: boolean;
+  player?: KinoPlayerAction;
+}
+
+/**
  * The manifest's `enhancements` (read from the Kino of apiVersion 14; contract.json `manifest.enhancements`): features of a
  * newer apiVersion offered WITHOUT raising the plugin's own `apiVersion`, so a Kino that does not know them (it ignores this
  * key) still installs and runs the plugin as before. Keyed by the apiVersion that brought the feature, e.g.
  * `"enhancements": { "14": { "capabilities": ["screen", "library"], "screen": { "label": "Inicio" } } }` in a plugin that keeps
  * `"apiVersion": 8`. A Kino that knows a key merges its block over the manifest, keys in numeric order: `capabilities` are
- * ADDED (only `"screen"`, `"library"`, `"playerPanelTab"`, `"playerControl"`, `"room"`, `"schedule"`, `"shared"` and `"ai"`), `screen`,
- * `settings` (the whole list), `panel` and `jobs` REPLACE the manifest's (`"playerPanelTab"` and a `panel` with `"contributes": true`
+ * ADDED (only `"screen"`, `"library"`, `"playerPanelTab"`, `"playerControl"`, `"room"`, `"schedule"`, `"shared"`, `"ai"` and `"playerSlot"`), `screen`,
+ * `settings` (the whole list), `panel`, `jobs` and `slot` REPLACE the manifest's (`"playerPanelTab"` and a `panel` with `"contributes": true`
  * come together in one block, and so do `"schedule"` and its `jobs`; Task 18: a top-level `jobs` below apiVersion 14 is never
  * read); then everything is
  * checked at that apiVersion with the very same rules as the plain fields. A plugin is NEVER refused because of an
@@ -879,7 +1180,7 @@ interface KinoManifestScreen {
  * every block the app would drop as a problem.
  */
 interface KinoManifestEnhancements {
-  [apiVersion: string]: { provides?: KinoManifestProvides; consumes?: KinoManifestConsumes; capabilities?: ("screen" | "library" | "playerPanelTab" | "playerControl" | "room" | "schedule" | "shared" | "ai")[]; screen?: KinoManifestScreen; settings?: unknown[]; panel?: KinoManifestPanel; jobs?: unknown[] };
+  [apiVersion: string]: { provides?: KinoManifestProvides; consumes?: KinoManifestConsumes; capabilities?: ("screen" | "library" | "playerPanelTab" | "playerControl" | "room" | "schedule" | "shared" | "ai" | "playerSlot")[]; screen?: KinoManifestScreen; settings?: unknown[]; panel?: KinoManifestPanel; jobs?: unknown[]; slot?: KinoManifestSlot };
 }
 
 // ---------- the plugin protocol (apiVersion 20, contract.json `protocol`) ----------
@@ -913,13 +1214,87 @@ interface KinoProtocolDoor {
 type KinoManifestProvides = Record<string, KinoProtocolDoor>;
 
 /** One entry of the manifest's `consumes`: `repo` is the provider's plain GitHub `owner/name` (a fork does not stand in), `door` its door, `calls` (at most 16) and `streams` (at most 8) the names you use. */
-interface KinoManifestConsumesEntry { repo: string; door: string; calls?: string[]; streams?: string[] }
+interface KinoManifestConsumesEntry {
+  /** The provider's plain GitHub `owner/name`. Exactly one of `repo`, `author` (apiVersion 31) and `role` (apiVersion 34). */
+  repo?: string;
+  /** apiVersion 31: every installed plugin of this GitHub owner that opens `door` (asked through `kino.plugins.callAll`). */
+  author?: string;
+  /**
+   * apiVersion 34: whichever installed plugin opens the standard `resolver` door. `door` is then `"resolver"` (or left out), `calls`
+   * only `["resolve"]`, no `streams`; `kino.plugins.call` asks the resolvers in name order until one answers streams.
+   */
+  role?: "resolver";
+  door?: string;
+  calls?: string[];
+  streams?: string[];
+}
 
 /** The manifest's `consumes` (apiVersion 20, or `enhancements["20"]`): at most 8 entries keyed by the alias `kino.plugins.call` takes. */
 type KinoManifestConsumes = Record<string, KinoManifestConsumesEntry>;
 
 /** Why `kino.plugins.call` rejected (the Error's `code`). */
 type KinoProtocolErrorCode = "provider_missing" | "not_declared" | "bad_input" | "bad_output" | "rate_limited" | "timeout" | "provider_failed";
+
+/** Why `kino.plugins.setup` or `kino.plugins.setupStatus` rejected (the Error's `code`, apiVersion 30). */
+type KinoSetupErrorCode = "not_installed" | "no_setup" | "bad_request" | "refused" | "permission_denied" | "busy" | "rate_limited" | "timeout";
+
+/** What `kino.plugins.setup` resolves with (apiVersion 30): the target's setup started (`SETTING_UP`), or it already was ready. */
+interface KinoSetupStarted { state: "SETTING_UP" | "READY" }
+
+/** apiVersion 30: the answer of `setupStatus()`. */
+interface KinoSetupStatus {
+  /** True when the plugin needs nothing more from the person. */
+  ready: boolean;
+  /** A short line Kino shows while the plugin is not ready (and in its reminder). */
+  label?: string;
+  /** 0 to 1, how far a setup in progress is. */
+  progress?: number;
+}
+
+/** apiVersion 31: `kino.manage.updates()`. */
+interface KinoManagedUpdates {
+  plugins: { repo: string; id: string; name: string; version: string; available: string | null; enabled: boolean }[];
+  /** A pass is running now. */
+  running: boolean;
+  /** When the last pass started (epoch ms), or null. */
+  lastRun: number | null;
+  /** The last pass, one row per plugin: `status` is updated, current, left (it waits for the person), later (a video played), failed or skipped. */
+  lastResult: { repo: string; id: string; name: string; from: string; to?: string; status: string }[];
+}
+
+/** apiVersion 31: one provider's answer in `kino.plugins.callAll`. */
+interface KinoCallAllEntry {
+  /** The provider's repository, plain `owner/name` in lower case: put it in a card's `origin`. */
+  repo: string;
+  id: string;
+  name: string;
+  ok: boolean;
+  /** The call's answer, when `ok`. */
+  value?: unknown;
+  /** Why it failed, when not `ok` (`timeout`, `provider_failed`, `bad_output`, `rate_limited`...). */
+  code?: string;
+}
+
+/** apiVersion 31: an installed plugin a `consumes` entry by author covers (`kino.plugins.providers`). */
+interface KinoProviderInfo {
+  repo: string;
+  id: string;
+  name: string;
+  version: string;
+}
+
+/** apiVersion 30: what `kino.plugins.setupStatus(repo)` answers about another plugin's setup. */
+interface KinoPluginSetupStatus extends KinoSetupStatus {
+  /** True only while Kino's own setup loop for that plugin runs: `!ready && !running` means it stopped without finishing. */
+  running: boolean;
+}
+
+/** apiVersion 30: the answer of one `setupRun` call. Kino keeps calling with step 0, 1, 2... until `done` or an error. */
+interface KinoSetupStep {
+  done: boolean;
+  progress?: number;
+  label?: string;
+}
 
 /**
  * The `arg` of the screenEvent named `protocol` (apiVersion 20): the new items of a stream your screen switched on with
@@ -1097,7 +1472,9 @@ type KinoScreenTitleRef = { ref: string; kind: KinoScreenKind; id?: string; titl
  * may clear it; a plugin without `search` gets it refused). apiVersion 17: `scope: "all"` opens Kino's normal search on EVERY
  * source instead (no source is named, the plugin needs no `search`, the 18+ gate works as in Kino's search); you get nothing
  * back, no results and no list of sources, and it opens only from the person's own tap or submit (dropped and logged from `open`,
- * a timer, a load-more or a change). A plugin below apiVersion 17 gets it refused and logged; any other `scope` drops the go; `browse` its "Ver más" list for that ref; `section` its section;
+ * a timer, a load-more or a change). apiVersion 35 (additive; `caps.includes("searchHere")`): `q` may be `""` (or absent): with no `scope`
+ * Kino's search opens with an empty box (keyboard in it) and ONLY this plugin as the source, so the person types and searches just here
+ * (not searchable: the normal search opens empty); with `scope: "all"` it is like `searchScreen`. A plugin below apiVersion 17 gets it refused and logged; any other `scope` drops the go; `browse` its "Ver más" list for that ref; `section` its section;
  * `categories` Kino's Categorías showing this plugin's group first (its own screen when `screen.replaces` names them;
  * refused and logged when the plugin has no Categorías tiles: the `categories` export, `browse`, usable). Kino's page opens
  * over the screen: Back returns to the screen with its state. At most one such page every 500 ms: a second go sent meanwhile
@@ -1109,7 +1486,7 @@ type KinoScreenTitleRef = { ref: string; kind: KinoScreenKind; id?: string; titl
 type KinoScreenGo =
   | { title: KinoScreenTitleRef }
   | { play: KinoScreenTitleRef }
-  | { search: { q: string; scope?: "all" } }
+  | { search: { q?: string; scope?: "all" } }
   | { browse: { ref: string; title?: string; titleEn?: string } }
   | { section: true }
   | { categories: true }
@@ -1122,7 +1499,99 @@ type KinoScreenGo =
   | { setExperience: "light" | "full" }
   | { installPlugin: KinoScreenInstallPlugin }
   | { liveChannel: KinoScreenLiveChannel }
-  | { syncProvider: true };
+  | { syncProvider: true }
+  | { relinkTelegram: true }
+  | { applyImageTheme: KinoScreenApplyImageTheme }
+  | { episode: KinoScreenEpisode }
+  | { addShortcut: true };
+
+/**
+ * `go: { addShortcut: true }` (apiVersion 35, Kino 0.9.94, additive: no apiVersion is needed to send it; a Kino that does not know it
+ * drops the whole go and the screen stays as it is): asks Android's launcher to pin a shortcut to THIS plugin on the phone's home screen.
+ * Its name and its icon are the ones Kino shows for your plugin, and a tap opens Kino straight on your screen (your section when you
+ * have no screen). It carries nothing, so it can only ever name your own plugin, never another one. The launcher shows its own
+ * confirmation: nothing is added without the person's yes there.
+ *
+ * - Only from the person's own press or submit on your own screen (a tap, a submit, the answer to one, a pop-up's button); dropped,
+ *   logged, from `open`, a timer, a change, a load-more, an `onClose`, a panel, a `playerEvent` and a notice.
+ * - Does nothing on a TV, or on a launcher that cannot pin shortcuts, so offer the button only on a phone
+ *   (`kino.device`'s kind is not `tv`). Kino's own entry for it is «Agregar a la pantalla de inicio» in the plugin's «Gestionar» sheet.
+ */
+
+/**
+ * `go: { episode: { origin, ref, season, episode, id?, title?, adult? } }` (apiVersion 35, Kino 0.9.94, additive: no apiVersion is
+ * needed to send it, an older Kino drops the unknown key): one chapter of ANOTHER plugin's series. Kino plays the chapter whose
+ * `season` AND `episode` match in the `origin` plugin (saved as that series' episode), or opens its series page when there is no
+ * such chapter; only when your plugin consumes `origin` and it is installed, usable, set up and allowed.
+ *
+ * - `origin` is that plugin's `owner/repo` (at most 200 characters); `ref` its own series ref (1 to 4096 characters); `season` 0 to
+ *   999; `episode` 1 to 9999.
+ * - `id` (1 to 128 of `A-Z a-z 0-9 . _ ~ -`): the origin's own stable id for the series, as its cards give it; the library keys the
+ *   series by it (absent, `ref` stands in), so send it whenever the card's `id` is not its `ref`.
+ * - `title` (at most 200 characters, scrubbed): the series' name when the origin's own `episodes` answer names none.
+ * - `adult`: an 18+ series; refused with Kino's locked message while the 18+ code is locked, else played without saving anything.
+ * - Only from the person's own press or submit (a tap, a submit, the answer to one, a pop-up's button), or a bell notice's tap
+ *   (`kino.notifications.post({ ..., go: { episode } })`); dropped, logged, from `open`, a timer, a change, a load-more, an
+ *   `onClose`, a panel and a `playerEvent`. Any other field drops the whole go.
+ */
+interface KinoScreenEpisode {
+  origin: string;
+  ref: string;
+  season: number;
+  episode: number;
+  id?: string;
+  title?: string;
+  adult?: boolean;
+}
+
+/**
+ * `go: { applyImageTheme: { name, image, colors?, fit?, dim? } }` (apiVersion 33, the twenty-first shape): offers the person an
+ * image as their Kino theme. Kino fetches (or decodes) the picture and shows its own confirmation sheet (name, preview, Usar or
+ * Cancelar); nothing changes without the person's own yes there.
+ *
+ * - `name` is 1 to 40 characters. `image` is exactly one of `{ url }` (https, at most 2048 characters) or `{ data, mime }` (base64,
+ *   at most 1,400,000 bytes decoded; `mime` is `image/jpeg`, `image/png` or `image/webp`).
+ * - `image.data` only in the answer to the person's own press (a `screenEvent`'s answer): a node's own `onPressed` carries only a
+ *   `url`, and a `data` there drops the whole go, logged.
+ * - Prefer `url` for photos and wallpapers; use inline `data` only for small images your plugin generates or already holds (it
+ *   travels in the answer, capped at 1.4 MB).
+ * - `colors` maps a colour role of the app themes (`accent`, `background`, `surface`, ... the bare `colors.*` token names) to
+ *   `#RRGGBB`; `fit` is `"cover"` (default) or `"contain"`; `dim` is 0 to 0.9, how much Kino darkens the picture under its text.
+ * - Only from the person's own press or submit on your screen: dropped, logged, from `open`, a timer, a change, a pop-up's
+ *   `onClose`, a panel and a notice, and below apiVersion 33. Any other field drops the whole `go`.
+ */
+interface KinoScreenApplyImageTheme {
+  name: string;
+  image: { url: string } | { data: string; mime: "image/jpeg" | "image/png" | "image/webp" };
+  colors?: { [role: string]: string };
+  fit?: "cover" | "contain";
+  dim?: number;
+}
+
+/** What `kino.theme.applyFromUrl` and `kino.theme.applyFromImage` resolve with (apiVersion 37): the person's answer to Kino's sheet. */
+type KinoThemeResult = { applied: true } | { applied: false; error: "cancelled" | "busy" | "timeout" | "not_allowed" | "refused" | "failed" };
+
+/** The fields both `kino.theme` calls share; same meaning as `go.applyImageTheme` (`colors.primary` is read as `accent`). */
+interface KinoThemeOptions {
+  /** 1 to 40 characters: the name of the theme on Kino's sheet. */
+  name: string;
+  colors?: { [role: string]: string };
+  fit?: "cover" | "contain";
+  /** 0 to 0.9. */
+  dim?: number;
+}
+
+/**
+ * `go: { relinkTelegram: true }` (apiVersion 29, the nineteenth shape): Kino opens its own "Reautenticar Telegram" screen, where the
+ * person re-validates this device with their Telegram account. For an identity plugin whose sign-in failed because this device has no
+ * Telegram validation (`kino.identity.telegram` rejected with `not_available`): instead of only naming Kino's settings in text, it sends
+ * the person to the very screen that fixes it. It carries nothing and signs no one in, so pair it with your own "Retry" once they return.
+ *
+ * - Only for a plugin that declares the `identity` capability (else dropped, logged `not_identity`), and only after the person's own tap
+ *   or press (as `go.url` and `go.copy`).
+ * - A Kino below apiVersion 29 drops the whole `go`, logged; show the button only when `kino.pluginApiVersion >= 29` (keep a lower base and
+ *   opt in with `enhancements: { "29": {} }`), and keep your own written instruction beside it.
+ */
 
 /**
  * `go: { syncProvider: true }` (the thirteenth shape): Kino opens its own sync-provider settings (Ajustes ▸ Conectar ▸ Proveedor),
@@ -1326,6 +1795,12 @@ interface KinoScreenBase extends KinoScreenStyle {
   enabled?: boolean; hidden?: boolean;
   /** A tap on the node (a button's is `onPressed`). */
   onTap?: KinoScreenAction; onLongPress?: KinoScreenAction;
+  /**
+   * What a sideways swipe sends, by the direction the finger goes: `onSwipeLeft` turns to the next page, `onSwipeRight` to the previous
+   * one. Any node, not per size; a drag of at least 64 dp. On the TV they answer Right and Left once focus has nowhere further to go.
+   * Additive (Kino 0.9.82): an older Kino ignores them, so keep your buttons.
+   */
+  onSwipeLeft?: KinoScreenAction; onSwipeRight?: KinoScreenAction;
   /** The event arg of a shorthand-string action. */
   arg?: string;
   /** Drawn only on these devices / width classes; an unknown name drops the node. */
@@ -1372,7 +1847,22 @@ interface KinoScreenBase extends KinoScreenStyle {
    * scrolling body (80% of its height) before focus moves past a block that has not shown yet.
    */
   canRequestFocus?: boolean;
+  /**
+   * apiVersion 35 (Kino 0.9.94, additive; feature-detect with `caps.includes("focusDetails")`), on a node that takes focus (a button,
+   * a `titleCard`, any node with `onTap`): what Kino puts in the screen's `focusSlot` nodes while this node holds the D-pad focus,
+   * with no call to you. A touch phone only ever shows the first such node's data.
+   */
+  focusData?: KinoScreenFocusData;
+  /**
+   * apiVersion 35, on an `Image` (`"backdrop"`, or `"logo"`: the focused title's logo, hidden when it has none while the `"title"` text then shows; feature-detect with `caps.includes("focusLogo")`), a `Text` (`"title"` or `"subtitle"`) or a button (`"play"`): the node shows what the
+   * focused node's `focusData` says instead of its own value (its own is what shows until a node with data is focused).
+   */
+  focusSlot?: KinoScreenFocusSlot;
 }
+/** apiVersion 35, `focusData`: every field optional; a field left out keeps what the slot showed. `kind` is needed with `ref` for the `play` slot, which sends `go.play { ref, kind, id, title }` from it (`id` and `adult` optional, kept only with a `ref`; `adult: true` is refused while the 18+ code is locked; on a `titleCard` the card's own item wins; the slot REPLACES the button's own `onTap`). `focusData` works on nodes that take focus: the items of a `titleRail` or `titleGrid` carry none, so build TV rows of `titleCard` nodes. */
+interface KinoScreenFocusData { backdrop?: string; logo?: string; title?: string; titleEn?: string; subtitle?: string; subtitleEn?: string; ref?: string; id?: string; adult?: boolean; kind?: "movie" | "series" | "episode" | "live" | "music" | "podcast" }
+/** apiVersion 35: which slot a node is: an `Image`'s `backdrop` or `logo`, a `Text`'s `title` or `subtitle`, a button's `play`. */
+type KinoScreenFocusSlot = "backdrop" | "title" | "subtitle" | "play" | "logo";
 /** One choice of a `DropdownButton`, `RadioGroup`, `Chips` or `TabBar` (values distinct, at most 500); a tab also takes a `badge` (Task 15). */
 interface KinoScreenOption { value: string; label: string; labelEn?: string; badge?: KinoScreenBadge }
 /**
@@ -1412,6 +1902,22 @@ interface KinoScreenFieldRules { required?: boolean; errorText?: string; errorTe
 interface KinoScreenTextRules extends KinoScreenFieldRules { minLength?: number; pattern?: string }
 
 /**
+ * Kino 0.9.83, additive (no new apiVersion; an older Kino asks for the picture without them): the request headers of an `Image`'s
+ * `url`, for a site that serves its pictures only to requests that carry its own page as `Referer` (and a browser `User-Agent`).
+ * Only these two names, each a text of 1 to 512 characters. They need an https `url` (an http picture, which a Kino with
+ * `kino.screen.httpImages` draws, never takes them), and are sent only when the picture's host
+ * is one of your manifest's `hosts` (a `*.` pattern counts); a `Referer` on a host you did not declare is left out. Without a
+ * `User-Agent` Kino sends `Kino/<version>`. A header that is not valid is dropped and logged (Registro).
+ *
+ * @example
+ * { type: "Image", url: page.imageUrl, aspect: "2:3", headers: { Referer: "https://mangasite.example/", "User-Agent": "Mozilla/5.0" } }
+ */
+interface KinoScreenImageHeaders {
+  Referer?: string;
+  "User-Agent"?: string;
+}
+
+/**
  * One node of a screen tree: depth at most 10, at most 600 nodes, lists of at most 500 items, plain text of at most 2000
  * characters (`...En` the English twin). An invalid node is dropped and logged; the rest is drawn.
  */
@@ -1447,11 +1953,16 @@ type KinoScreenNode =
   | (KinoScreenBase & { type: "Text"; text?: string; textEn?: string; style?: KinoScreenResponsive<"hero" | "h1" | "h2" | "h3" | "h4" | "h5" | "p" | "caption" | "label">; maxLines?: KinoScreenResponsive<number>; bold?: KinoScreenResponsive<boolean>; time: number; timeFormat?: "relative" | "clock" | "countdown" })
   /**
    * `fallback` (apiVersion 14): one node drawn in the image's box, at its size, when the picture fails to load or there is
-   * no `url` (with a fallback, an image whose `url` is missing or not https on a public host is kept and draws it). It may
+   * no `url` (with a fallback, an image whose `url` is missing or not an address Kino may load is kept and draws it). It may
    * hold only Column, Row, Stack, Card, Spacer, SizedBox, Divider, Text, Icon, Badge, Skeleton and Image, at any depth, and
    * nothing in it is pressed (`onTap`/`onLongPress` there are ignored). Without one a failed picture shows Kino's mark.
+   * `url`: https on a public host, a `data:image/...;base64,` picture, or (Kino 0.9.88, additive: check
+   * `kino.screen.httpImages === true`) http on a public host by a poster's rule, never the home network; an older Kino drops
+   * an http one (the fallback draws).
    */
-  | (KinoScreenBase & { type: "Image"; url?: string; aspect?: KinoScreenResponsive<"16:9" | "2:3" | "1:1" | "banner" | `${number}:${number}`>; alt?: string; altEn?: string; fallback?: KinoScreenNode; fit?: KinoScreenResponsive<"cover" | "contain" | "width">; focus?: KinoScreenResponsive<"top" | "center" | "bottom"> })
+  | (KinoScreenBase & { type: "Image"; url?: string; aspect?: KinoScreenResponsive<"16:9" | "2:3" | "1:1" | "banner" | `${number}:${number}`>; alt?: string; altEn?: string; fallback?: KinoScreenNode; fit?: KinoScreenResponsive<"cover" | "contain" | "width">; focus?: KinoScreenResponsive<"top" | "center" | "bottom">; headers?: KinoScreenImageHeaders })
+  /** apiVersion 36: Kino's embedded player for the plugin's OWN channel or title; needs a `key`, one per screen, never in a pop-up or the player panel. */
+  | (KinoScreenBase & { type: "video"; key: string; source?: { channel: string } | { ref: string } | null; aspect?: KinoScreenResponsive<"16:9" | "2:3" | "1:1" | "banner" | `${number}:${number}`> })
   | (KinoScreenBase & { type: "Icon"; name: KinoIconName })
   | (KinoScreenBase & { type: "Badge"; text: string; textEn?: string })
   | (KinoScreenBase & { type: "LinearProgressIndicator"; value?: number; labelText?: string; labelTextEn?: string })
@@ -1497,20 +2008,23 @@ type KinoScreenNode =
   | (KinoScreenInput & KinoScreenFieldRules & { type: "Chips"; options: KinoScreenOption[]; multiple?: boolean; value?: string | string[]; minLength?: number; maxLength?: number })
   | (KinoScreenInput & KinoScreenFieldRules & { type: "Switch" | "Checkbox"; value?: boolean })
   | (KinoScreenInput & { type: "Slider"; min?: number; max?: number; step?: number; value?: number })
-  | (KinoScreenBase & { type: "TabBar"; tabs: KinoScreenOption[]; value?: string; onChanged?: KinoScreenAction })
+  | (KinoScreenBase & { type: "TabBar"; tabs: KinoScreenOption[]; value?: string; onChanged?: KinoScreenAction; /** additive, no new apiVersion: `false` takes away the line under the tabs (default `true`) */ divider?: boolean })
   | (KinoScreenBase & { type: "emptyState" | "errorState"; title: string; titleEn?: string; text?: string; textEn?: string; icon?: KinoIconName })
   // Kino's own components: data only, drawn with Home's cards and rows. Items are what `home` rows return (KinoItem),
-  // read by the same rules (a series needs the episodes capability; posters and backdrops https only, else Kino's
-  // placeholder); 18+ items show only while the 18+ code is unlocked. At most 1000 titles per tree, and at most 60 in a
+  // read by the same rules (a series needs the episodes capability; posters and backdrops https, or http on a public host
+  // where `kino.screen.httpImages` is true, else Kino's placeholder); 18+ items show only while the 18+ code is unlocked. At most 1000 titles per tree, and at most 60 in a
   // grid inside a scroll, list or pop-up, or a rail inside a horizontal scroll (drawn all at once there).
   /** One Home poster card; without `onTap` it opens the title's page (`go: { title: { ref, kind } }`). */
-  | (KinoScreenBase & { type: "titleCard"; item: KinoItem; size?: KinoScreenResponsive<KinoScreenCardSize> })
+  | (KinoScreenBase & { type: "titleCard"; item: KinoItem; size?: KinoScreenResponsive<KinoScreenCardSize>; headers?: KinoScreenImageHeaders })
   /** A Home row: a title, 1..500 items, and "Ver más" (`go: { browse: { ref } }`) when `ref` is set. */
-  | (KinoScreenBase & KinoScreenPaging & { type: "titleRail"; title: string; titleEn?: string; items: KinoItem[]; ref?: string; size?: KinoScreenResponsive<KinoScreenCardSize> })
+  | (KinoScreenBase & KinoScreenPaging & { type: "titleRail"; title: string; titleEn?: string; items: KinoItem[]; ref?: string; size?: KinoScreenResponsive<KinoScreenCardSize>; headers?: KinoScreenImageHeaders })
   /** Home cards in a grid (default 3 columns), 1..500 items. */
-  | (KinoScreenBase & KinoScreenPaging & { type: "titleGrid"; items: KinoItem[]; columns?: KinoScreenResponsive<number> })
-  /** A section's banner: title, text, an https image and at most 2 buttons. */
-  | (KinoScreenBase & { type: "heroCard"; title: string; titleEn?: string; text?: string; textEn?: string; image?: string; buttons?: ((KinoScreenButton & { type: "ElevatedButton" | "TextButton" | "IconButton" }) | (KinoScreenButton & { type: "Button"; variant?: KinoScreenResponsive<"primary" | "secondary" | "text" | "icon"> }))[] })
+  | (KinoScreenBase & KinoScreenPaging & { type: "titleGrid"; items: KinoItem[]; columns?: KinoScreenResponsive<number>; headers?: KinoScreenImageHeaders })
+  /**
+   * A section's banner: title, text, an image and a title `logo` (each https on a public host, or http on one where
+   * `kino.screen.httpImages` is true: an older Kino drops an http one) and at most 2 buttons.
+   */
+  | (KinoScreenBase & { type: "heroCard"; title: string; titleEn?: string; text?: string; textEn?: string; image?: string; logo?: string; headers?: KinoScreenImageHeaders; buttons?: ((KinoScreenButton & { type: "ElevatedButton" | "TextButton" | "IconButton" }) | (KinoScreenButton & { type: "Button"; variant?: KinoScreenResponsive<"primary" | "secondary" | "text" | "icon"> }))[] })
   /**
    * A pop-up declared in the tree (`key` required), drawn only once a `{ open: key }` ui operation opens it. One pop-up at
    * a time; Back closes it first. An `AlertDialog` or `BottomSheet` takes `children` (an `AlertDialog` also `buttons`); a
@@ -1629,7 +2143,10 @@ type KinoScreenNode =
    * is one press and one TV stop; `selected` (with an `onTap`) fills it with primaryContainer.
    */
   | (KinoScreenBase & { type: "ListTile"; title: string; titleEn?: string; subtitle?: string; subtitleEn?: string; leading?: KinoScreenNode; trailing?: KinoScreenNode; dense?: KinoScreenResponsive<boolean> })
-  /** Task 17: a circle with a picture, else initials (at most 3), else an icon; `radius` 12..64 dp (default 20). No `borderRadius`. */
+  /**
+   * Task 17: a circle with a picture (`image`: https on a public host, or http on one where `kino.screen.httpImages` is true),
+   * else initials (at most 3), else an icon; `radius` 12..64 dp (default 20). No `borderRadius`.
+   */
   | (KinoScreenBase & { type: "CircleAvatar"; image?: string; text?: string; textEn?: string; icon?: KinoIconName; radius?: KinoScreenResponsive<number>; backgroundColor?: KinoScreenColorRole; labelText?: string; labelTextEn?: string })
   /**
    * Task 17: pages (at most 24) swiped across on a phone, Left and Right on a TV, Kino's dots under them; `onPageChanged`'s
@@ -1654,7 +2171,7 @@ type KinoScreenNode =
    * first. No `go` in it. A failed or timed-out call closes the screen, and so does a second Back while the first is still
    * running. A player panel ignores it.
    */
-  | (KinoScreenBase & { type: "Scaffold"; appBar?: KinoScreenAppBar; body: KinoScreenNode; floatingActionButton?: KinoScreenNode; bottomNavigationBar?: KinoScreenNavigationBar; onBack?: KinoScreenAction });
+  | (KinoScreenBase & { type: "Scaffold"; appBar?: KinoScreenAppBar; body: KinoScreenNode; floatingActionButton?: KinoScreenNode; bottomNavigationBar?: KinoScreenNavigationBar; onBack?: KinoScreenAction; /** apiVersion 35 (Kino 0.9.94, additive; feature-detect with `caps.includes("immersive")`), the root's only: Kino draws no title bar (`mergeWithKinoBar` is ignored), the content runs edge to edge (keep controls clear of the context's `insets`) and Kino ALWAYS draws its own small floating Close (top end, about 56 dp wide on a phone, 64 dp from the right on a TV): draw none yourself and keep your top band dark (light status-bar icons). `insets` count only while this is on, `left`/`right` stay 0 in 0.9.94, and your notices bell is hidden. */ immersive?: boolean });
 
 /**
  * Task 17 item G: a Scaffold's top bar: `leading` and up to four `actions` are `IconButton`s with a `labelText`; `bottom` a `TabBar`.
@@ -1666,8 +2183,11 @@ type KinoScreenNode =
  * `dense` (additive, no new apiVersion): on a phone the bar has 4 dp above and below its row instead of 16 (56 dp in all); a TV
  * and a player panel ignore it. **Recommended for every screen of a plugin: `mergeWithKinoBar: true` + `dense: true`**, one compact
  * bar instead of two; both are plain booleans, so choose by window with `ctx.device` / `ctx.size` when you need to.
+ * `divider` (additive, no new apiVersion): `false` takes away the hairline at the bar's lower edge (default `true`). A logo instead
+ * of the name: with `mergeWithKinoBar`, an `Image` as the `title` (a `data:image/png;base64,…` address, `fit: "contain"`, `h: 32`
+ * or 40, and a `Text` as its `fallback`), painted on the bar's own colour.
  */
-type KinoScreenAppBar = KinoScreenBase & { type: "AppBar"; title?: string | KinoScreenNode; titleEn?: string; leading?: KinoScreenNode; actions?: KinoScreenNode[]; bottom?: KinoScreenNode; centerTitle?: boolean; dense?: boolean; backgroundColor?: KinoScreenColorRole; mergeWithKinoBar?: boolean };
+type KinoScreenAppBar = KinoScreenBase & { type: "AppBar"; title?: string | KinoScreenNode; titleEn?: string; leading?: KinoScreenNode; actions?: KinoScreenNode[]; bottom?: KinoScreenNode; centerTitle?: boolean; dense?: boolean; divider?: boolean; backgroundColor?: KinoScreenColorRole; mergeWithKinoBar?: boolean };
 /** Task 17 item G: a Scaffold's bottom bar of 2..5 items; `onChanged`'s `value` is the item's key (keep it in your state). */
 type KinoScreenNavigationBar = KinoScreenBase & { type: "NavigationBar"; items: { key: string; icon: KinoIconName; label: string; labelEn?: string; badge?: KinoScreenBadge }[]; value?: string; selectedIndex?: number; onChanged?: KinoScreenAction };
 
@@ -1806,7 +2326,16 @@ type KinoScreenFn = (arg: {
   activeTheme: string | null;
   /** Kino 0.9.81: one key per entry of your manifest's `recommends`, written as you wrote it (`{}` when none): whether that plugin is installed now. A change calls `screen` again. */
   installed: KinoScreenInstalled;
+  /** apiVersion 35 (Kino 0.9.94, additive): the safe area in whole dp a screen drawn edge to edge keeps clear of (the status bar, the notch, the gesture bar); all 0 on a TV. Missing on an older Kino. A change calls `screen` again. */
+  insets?: KinoScreenInsets;
+  /** apiVersion 35 (Kino 0.9.94, additive): what this Kino draws, `"immersive"` (the root Scaffold's `immersive`) `"focusDetails"` (`focusData`/`focusSlot`), `"searchHere"` (`go.search` with an empty `q`), `"focusLogo"` (`focusData.logo` / `focusSlot: "logo"`), in that order; missing on an older Kino, so feature-detect with `caps?.includes("immersive")`. */
+  caps?: KinoScreenCap[];
 }) => Promise<KinoScreenRoot>;
+
+/** apiVersion 35: the safe area in whole dp, 0 on a TV (the screen context's `insets`). */
+type KinoScreenInsets = { top: number; bottom: number; left: number; right: number };
+/** apiVersion 35: what this Kino draws (the screen context's `caps`). */
+type KinoScreenCap = "immersive" | "focusDetails" | "searchHere" | "focusLogo";
 
 /**
  * apiVersion 14, capability "schedule" (Task 8q): what `job(ctx)` receives. `id` is the manifest job's id; `reason` is
@@ -1842,8 +2371,8 @@ interface KinoJobDecl {
    * leave itself out, one at a time. Consent is Kino's own row (a screen's `enableJob` turns it on, `kino.jobOn` reads it), and each
    * profile has Kino's «Incluir este perfil». Each run has that
    * profile's `kino.library`, `kino.shared`, `kino.storage`, `kino.config`, cookies, typed servers and `kino.lang`, in a fresh runtime
-   * (keep nothing in module variables). `ctx` never says which profile. For a profile not in use `kino.notifications`, `kino.coins` and
-   * `kino.seed` reject with `not_allowed`, `kino.log` stays out of the plugin's Registro, `kino.tmdb` uses Kino's key only, and outside `job` the runtime only reads.
+   * (keep nothing in module variables). `ctx` never says which profile. For a profile not in use `kino.notifications`, `kino.coins`,
+   * `kino.seed`, `kino.progress`, `kino.plugins` (apiVersion 35) and `kino.catalog` (Kino 0.9.95) reject with `not_allowed`, `kino.log` stays out of the plugin's Registro, `kino.tmdb` uses Kino's key only, and outside `job` the runtime only reads.
    */
   perProfile?: boolean;
 }
@@ -1851,12 +2380,14 @@ interface KinoJobDecl {
 /**
  * `job` -- required with the capability "schedule": one background run, headless (no screen, nothing shown; its answer is never
  * read). Keep what you fetched in `kino.storage`; your screens read it when they open. At most 20 s, 10 requests (one at a
- * time; from apiVersion 17, with `ai` approved, 60 s and 20 requests; a `kino.fetch`, a `kino.ai.ask` and a `kino.tmdb` count), 2 MB of answer bodies (an answer that would cross it is refused with `too_large`) and 256 KB (UTF-8) written to
+ * time; from apiVersion 17, with `ai` approved, 60 s and 20 requests; from Kino 0.9.95 a plugin that declares `catalogLarge` also gets 60 s, 20 requests, 8 MB of answers and 4 MB in `kino.storage`, the larger of each with `ai`; a `kino.fetch`, a `kino.ai.ask`, a `kino.tmdb` and, from apiVersion 35, a `kino.plugins` call count), 2 MB of answer bodies (an answer that would cross it is refused with `too_large`) and 256 KB (UTF-8) written to
  * `kino.storage` per run (a cap crossed cuts the run: a failure). An allow-list: only `kino.fetch`, `kino.storage`, `kino.log`,
  * `kino.config` (read), `kino.cookies`, `kino.crypto`, `kino.sleep`, `kino.html`, `kino.secret`, `kino.error`, `kino.rank` and
  * `kino.library` (with its own approval), `kino.ai` (with its own approval), `kino.shared` (Task 8q-2), `kino.tmdb` (apiVersion 17), `kino.notifications` (with its own approval), `kino.coins`
- * (with its own approval, the balance only) and `kino.seed` (Task 18: under its usual telemetry-consent gate) work, plus the plain values (`kino.apiVersion`, `kino.device`...); everything else
- * (`kino.room`, `kino.qr`, `kino.browser`, `kino.ws`, `kino.meta`, `kino.nuvio`, `kino.catalog`, `kino.sync` and
+ * (with its own approval, the balance only), `kino.seed` (Task 18: under its usual telemetry-consent gate) and `kino.plugins.call` /
+ * `callAll` / `providers` (apiVersion 35, Kino 0.9.94, additive: the doors the plugin consumes, each one of the run's requests, a
+ * `callAll` once; `setup` and `setupStatus` stay refused) and `kino.catalog` (Kino 0.9.95, additive, with the plugin's own `catalog` capability; an older Kino rejects it in a job with `not_allowed`: feature-detect by catching it) work, plus the plain values (`kino.apiVersion`, `kino.device`...); everything else
+ * (`kino.room`, `kino.qr`, `kino.browser`, `kino.ws`, `kino.meta`, `kino.nuvio`, `kino.sync` and
  * any later API) rejects with `not_allowed`.
  */
 type KinoJobFn = (ctx: JobContext) => Promise<unknown>;
@@ -1867,6 +2398,10 @@ type KinoScreenEventFn = (arg: {
   activeTheme: string | null;
   /** Kino 0.9.81: as in `screen`, `{ "<repo in recommends>": true | false }`. */
   installed: KinoScreenInstalled;
+  /** apiVersion 35: as in `screen`. */
+  insets?: KinoScreenInsets;
+  /** apiVersion 35: as in `screen`. */
+  caps?: KinoScreenCap[];
   name: string;
   /** The press's text; for the event `protocol` (apiVersion 20) the object `{ alias, stream, items }` instead. */
   arg?: string | KinoProtocolEventArg;
@@ -2059,7 +2594,22 @@ interface KinoPlugin {
    * `panel` for the open panel; anything else is ignored (a `state` is never applied; below apiVersion 14 a `panel` too).
    * `(event, context)`.
    */
-  playerEvent?(event: KinoPlayerEvent, context: KinoPanelContext): Promise<KinoPanelAnswer | null | void>;
+  playerEvent?(event: KinoPlayerEvent, context: KinoPanelContext | KinoQueueHeadlessContext): Promise<KinoPanelAnswer | null | void>;
+  /**
+   * apiVersion 32, optional, with the `queue` capability: Kino asks what plays after the queue when the last track plays and nothing
+   * is upcoming, and appends the answer's first 50 tracks at the end; it asks again each time the queue runs out (an endless radio).
+   * `null`, no tracks or a bare array is an empty answer; 3 empty answers or failures in a row stop the asking for that queue. 20 s
+   * per call, Kino's own background call (it never marks the plugin "No responde"). Try it: `node sdk/run.mjs <folder> upNext <ref>`.
+   */
+  upNext?(arg: KinoUpNextRequest): Promise<KinoUpNextAnswer | null | void>;
+  /**
+   * apiVersion 35 (Kino 0.9.94), required with the "homeWidget" capability (also valid in `enhancements["35"]`): the titles Kino's one
+   * home-screen widget shows for your plugin (phones only). No argument. Kino calls it in the background (20 s, never "No responde"),
+   * every 2 hours, when Kino opens and when the person taps the widget's refresh button; an error or an empty answer keeps the last
+   * good one. A tap on a title opens it in your plugin like a `go.title` of its `ref` and `kind`; a tap on the heading opens your screen.
+   * Try it: `node sdk/run.mjs <folder> widget`.
+   */
+  widget?(): Promise<KinoWidgetAnswer>;
   /**
    * apiVersion 14, required with "schedule" (Task 8q): one run of one of the manifest's `jobs`, in the background (see
    * `KinoJobFn` and `JobContext`). 20 s per run (from apiVersion 17, with `ai` approved, 60 s); the answer is ignored.
@@ -2076,6 +2626,17 @@ interface KinoPlugin {
   details?(ref: string): Promise<KinoSeriesInfo | null>;
   /** `options.retry` (apiVersion 6) only when Kino resolves again after the origin refused your stream. `attempt` is 1 to 3; `status` is the origin's HTTP status when Kino heard one. */
   resolve(ref: string, options?: { retry?: { reason: "conflict" | "expired"; attempt: number; status?: 401 | 403 | 409 } }): Promise<KinoStream | KinoPluginByteStream>;
+  /**
+   * Optional, any apiVersion (additive: Kino 0.9.88 is the first to call it; an older one never does).
+   * Called after the person stayed about 0.3 s on one of your title pages, with the very `ref` your `resolve` gets for
+   * what its play button would start (a movie, an episode or a lone track; never a series or a live channel), so you can
+   * warm what that `resolve` will need (a session, an authorization). The answer is ignored, and so is a failure: pressing
+   * play calls `resolve` as always. A background call of 15 s (never "No responde"; a `kino.fetch` that would need the
+   * person to approve a host fails instead of asking), at most once every 5 minutes per `ref` and 6 a minute per plugin. Never called beside
+   * `"resolveAhead": true` (Kino resolves ahead instead), `catalogOnly` or `browser`. Must not start or count a play, nor
+   * spend anything of the person's (a quota, a trial, a free play).
+   */
+  prepare?(ref: string): Promise<unknown>;
   /**
    * apiVersion 13, required with "byteSource". Kino calls it to play a `{ source: "plugin" }` stream: `handle` is the one
    * you returned, `offset` is a multiple of 4096, `length` is at most 1048576 (1 MiB). Answer with the bytes of that range,
@@ -2148,6 +2709,10 @@ interface KinoPlugin {
    * 32 read, unknown keys ignored). A `qr` setting with no text draws nothing.
    */
   settingsStatus?(): Promise<{ [key: string]: string | string[] | undefined; hide?: string[] }>;
+  /** apiVersion 30: required when the manifest declares `setup`. Cheap (10 s); also asked at app start, so it gets only what Home may use. */
+  setupStatus?(): Promise<KinoSetupStatus>;
+  /** apiVersion 30: required when the manifest declares `setup`. Does ONE bounded chunk of the setup (20 s) and answers `{ done, progress?, label? }`; `step` counts 0, 1, 2... while Kino keeps calling until `done` or an error. `inputs` holds the values another plugin set from the manifest's `setup.inputs` whitelist. Keep your own progress in `kino.storage`: if the app closes, the next run resumes. Runs from a call the person started (like a screen event). */
+  setupRun?(args: { inputs?: { [key: string]: string | boolean }; step: number }): Promise<KinoSetupStep>;
   /** apiVersion 6: required when a setting has `type: "action"`. Runs when the person presses that button (30 s); the `message` (at most 300 characters, default "Listo") is shown; settingsStatus() is asked again after every action (and when the form opens); `refresh: true` is still accepted and changes nothing. `clearSettings` (up to 12 keys of your own optional, valued settings: not a `required` one, not a section/status/action) is emptied by Kino right after a successful action, as if the person had emptied the field and saved (a password leaves the Keystore; your sandbox closes as for any saved change; `kino.storage` survives); anything else in it is dropped. A throwing action clears nothing. `link` (Kino 0.9.74, additive `action.link`): Kino asks the person with its OWN question ("¿Eres tú, <candidate>?" / "Is this you, <candidate>?", naming your plugin by its manifest `name`) and runs the `confirm` action exactly once only if they confirm; Cancel runs nothing and your plugin hears nothing. `candidate`: 1 to 64 characters after trimming, runs of spaces collapsed; no control or invisible formatting characters, no space but the ASCII one, no blank fillers (U+115F, U+1160, U+3164, U+FFA0, U+2800); scrubbed of your secrets and shown as plain text. `confirm`: the key of ANOTHER `action` setting of this plugin that declares no `confirm`/`confirmEn` question of its own. Anything else refuses the link: your `message` still shows, with Kino's generic error. A `link` in the confirm action's own answer is ignored. `setSettings` (Kino 0.9.74, additive `action.setSettings`): up to 8 of your own `text` or `select` settings and, from apiVersion 13, `password` settings (never a `url`: only the person types a server; never a toggle or list) with string values, checked like typed values (a required one is never emptied; your `validateSettings` is not run); Kino saves them through the form's own save, so they reach the person's other devices like typed values. An unknown or secret key, a non-string, a bad value, a key also in `clearSettings`, a value holding one of your secrets or more than 8 keys refuse the whole field: nothing is applied and the form shows Kino's generic error under your message. A password filled this way (apiVersion 13, a "Create key" action) is stored sealed exactly like a typed one, never logged, and scrubbed from this answer's `message` and `link`, so it is never shown back. */
   action?(key: string): Promise<{ message?: string; refresh?: boolean; clearSettings?: string[]; setSettings?: Record<string, string>; link?: { candidate: string; confirm: string } } | null | void>;
   /**
@@ -2158,6 +2723,11 @@ interface KinoPlugin {
    */
   validateSettings?(values: Record<string, string | boolean | Array<Record<string, string>>>): Promise<Record<string, string> | string | null>;
 }
+
+/** A Stream's `subtitles` entry: a track at a `url`, or (apiVersion 25) inline `text` in `format` "vtt" or "srt" with no `url`. */
+type KinoStreamSubtitle =
+  | { lang: string; url: string; format?: "vtt" | "srt" }
+  | { lang: string; format: "vtt" | "srt"; text: string };
 
 /** A subtitles() track: a Stream's `subtitles` entry plus an optional `label` and `translated` (a machine translation). */
 interface KinoSubtitleTrack { lang: string; url: string; format?: "vtt" | "srt"; label?: string; translated?: boolean }
@@ -2253,8 +2823,19 @@ interface KinoLyricsQuery {
   ids?: { isrc?: string; musicbrainz?: string; youtube?: string };
 }
 
-/** One synchronized line: it starts at `ms` (a whole number of ms, at least 0, never below the previous line's) and has text. */
-interface KinoLyricsLine { ms: number; text: string }
+/**
+ * One word (or syllable) of a synced line, from `ms`. `text` may carry its trailing space (a space between words goes at the end of
+ * the word before it) but may not be empty or only spaces; `endMs`, when given, is a whole number after `ms`, else it is ignored.
+ */
+interface KinoLyricsWord { ms: number; endMs?: number; text: string }
+
+/**
+ * One synchronized line: it starts at `ms` (a whole number of ms, at least 0, never below the previous line's) and has text.
+ * `endMs` (after `ms`) is optional. `words` times each word so Kino fills the line as it is sung: 1 to 120 words, `ms` ascending,
+ * and their texts joined and trimmed must equal `text` (`"Hel"`, `"lo "`, `"world"` spell `Hello world`). Otherwise the line keeps
+ * its text and loses its words. Older Kino versions ignore both.
+ */
+interface KinoLyricsLine { ms: number; endMs?: number; text: string; words?: KinoLyricsWord[] }
 
 /**
  * What Kino shows. Give `synced` and/or `plain`; `instrumental: true` alone says the song has no lyrics. `label` (60 characters) names
@@ -2298,7 +2879,7 @@ interface KinoSegmentSource { segments: KinoSegmentsFn; subtitles?: KinoSubtitle
  * on Kino 0.9.53 and older too, keep declaring and exporting `resolve` (throw `kino.error("not_found", …, { userMessage })`)
  * and declare `search` or `home`: those apps ignore the field and require both.
  */
-interface KinoCatalogOnlyPlugin extends Omit<KinoPlugin, "resolve" | "sign" | "liveCategories" | "liveChannels" | "liveSearch" | "guide"> {
+interface KinoCatalogOnlyPlugin extends Omit<KinoPlugin, "resolve" | "sign" | "prepare" | "liveCategories" | "liveChannels" | "liveSearch" | "guide"> {
   /** Only for Kino 0.9.53 and older (which require it): never called from Kino 0.9.54 on. */
   resolve?: KinoPlugin["resolve"];
   subtitles?: KinoSubtitlesFn;
@@ -2337,7 +2918,14 @@ interface KinoNuvioStreamsRequest extends KinoNuvioScrapersRequest {
 interface KinoNuvioScraper { id: string; name: string }
 
 /** One scraper a repository offers (`kino.nuvio.available`). */
-interface KinoNuvioOffered extends KinoNuvioScraper { description: string; types: string[]; languages: string[]; compatible: boolean; installed: boolean }
+interface KinoNuvioOffered extends KinoNuvioScraper {
+  description: string; types: string[]; languages: string[]; compatible: boolean; installed: boolean;
+  /**
+   * `true` when the person deleted this scraper (one by one, or the whole repository) in Plugins ▸ De terceros and has not installed it
+   * again: do not offer or use it again (`use` fails it with code `removed`). Absent otherwise; an older Kino never sends it.
+   */
+  removed?: boolean;
+}
 
 /** One copy a scraper found: a `Stream`'s fields, copies included; a lazy copy (no address yet) is left out. */
 interface KinoNuvioStream {
@@ -2461,6 +3049,15 @@ interface KinoErrorOptions {
    * that use it to ask for money, credentials or contact outside Kino are removed from the catalog.
    */
   userMessage?: string;
+  /**
+   * Kino (additive, no new apiVersion; older builds ignore it). Only for a plugin that consumes the resolver plugin and whose
+   * person shares catalog data: the copies your `resolve` tried before giving up, so the catalog can replace dead ones.
+   * Only the foreground `resolve` of the title on screen carries it (a background resolve ahead reports nothing).
+   * At most 12 entries; `state` is "dead" (gone), "failed" or "timeout"; `url` is the copy's embed link (cleaned by Kino like
+   * every catalog link); `referer` is read but not sent today. Anything else (not an array, a bad entry) is ignored and never
+   * breaks the error. Counts only for the call that built the error.
+   */
+  tried?: { url: string; referer?: string; state: "dead" | "failed" | "timeout" }[];
 }
 
 interface KinoFetchOptions {
@@ -2488,6 +3085,16 @@ interface KinoFetchOptions {
    * Example: `{ stopAt: "</head>", maxBytes: 65536 }` reads a page's head and nothing more.
    */
   stopAt?: string;
+  /**
+   * Kino 0.9.95 (additive, no apiVersion: an older Kino and the webOS proxy ignore it; feature-detect with `kino.fetchConnectTo === true`):
+   * a PUBLIC IPv4 address literal (a string) to open the socket to, while the URL's host stays the name for SNI, the `Host` header and
+   * the certificate check (verification is never skipped). `https` URLs only. A value that is not a public IPv4 literal (a number, IPv6,
+   * a host name, a private or loopback address) fails with `invalid_request` ("connectTo must be a public IPv4 address"), as does an
+   * `http` URL ("connectTo needs an https URL"), before any network. The URL's host must still be one you may reach. It applies to
+   * the URL's host (case-insensitive, no trailing dot) on every hop to that same host; a redirect to another host resolves that host
+   * normally. Ignored behind an HTTP proxy.
+   */
+  connectTo?: string;
 }
 
 interface KinoResponse {
@@ -2525,6 +3132,8 @@ interface KinoCipherOptions {
   keyEncoding?: KinoEncoding;
   ivEncoding?: KinoEncoding;
   aadEncoding?: KinoEncoding;
+  /** Kino 0.9.95, `"sha256-ctr"` only: the block counter appended to `key || iv`: `bytes` 4 (default) or 8, `endian` "big" (default) or "little", `start` the first value (default 0). `bytes` must be exactly 4 or 8, `start` a whole number from 0 to 2^53-1 (below 2^32 with 4 bytes); anything else, and a `counter` that is not an object, fails with "invalid crypto operation". A counter that would overflow its width fails instead of wrapping. */
+  counter?: { bytes?: 4 | 8; endian?: "big" | "little"; start?: number };
 }
 
 type KinoCipher =
@@ -2532,11 +3141,13 @@ type KinoCipher =
   | "aes-128-ecb" | "aes-192-ecb" | "aes-256-ecb"
   | "aes-128-ctr" | "aes-192-ctr" | "aes-256-ctr"
   | "aes-128-gcm" | "aes-192-gcm" | "aes-256-gcm"
-  | "des-ede3-cbc" | "des-ede3-ecb";
+  | "des-ede3-cbc" | "des-ede3-ecb"
+  /** Kino 0.9.95: SHA-256 counter mode, `keystream block i = SHA-256(key || iv || counter_i)`, XORed with the data (encrypt and decrypt are the same). A plain key is 1 to 64 bytes and the iv 0 to 64 bytes; no `aad`; `counter` below. A sealed key must be a typed cipher key (16, 24 or 32 bytes); an untyped sealed key is refused. A plugin detects it with `typeof kino.crypto.xor === "function"` (both ship together in Kino 0.9.95); an older Kino answers `crypto_error` for the unknown algorithm, so fall back to a JS implementation. */
+  | "sha256-ctr";
 
 /** apiVersion 20: `kino.visualBrowser.open` options. */
 interface KinoVisualBrowserOptions {
-  /** Where the window starts: https, the default port, on a host of the manifest's `hosts` (at most 2,048 characters). */
+  /** Where the window starts: https, the default port, on a host of the manifest's `hosts`, or any public https host when the plugin's `"fetchHosts": "any"` is approved (at most 2,048 characters). */
   url: string;
   /** A short line after your plugin's name in Kino's bar (at most 60 characters, no control character). */
   title?: string;
@@ -2546,11 +3157,24 @@ interface KinoVisualBrowserOptions {
    * this pattern, where `*` is any run of characters (also none) and the rest is literal, against the whole address (at most
    * 200 characters). Either one is enough.
    */
-  doneWhen?: { cookies?: string[]; urlMatches?: string };
+  doneWhen?: {
+    cookies?: string[];
+    urlMatches?: string;
+    /** The page's localStorage holds every one of these KEYS (at most 32, checked about every 0.7 s), for the page the window is on. Needs a Kino that reads localStorage (see `collect.localStorage`). */
+    localStorage?: string[];
+  };
   /** What to hand back when the status is `"done"` (a closed or timed-out window returns nothing but `finalUrl`). */
   collect?: {
-    /** Cookie NAMES (at most 32), read from the hosts the window was on and that your manifest declares; at most 64 cookies and 16,384 characters of names and values together. */
+    /** Cookie NAMES (at most 32), read from the hosts the window was on that your manifest declares (with an approved `"fetchHosts": "any"`, from every host it was on); at most 64 cookies and 16,384 characters of names and values together. */
     cookies?: string[];
+    /**
+     * localStorage KEYS (at most 32, each 1 to 256 characters without control characters) read from the page the window ends on, which
+     * must be on a host of your manifest. Only the keys you name are read, never the whole store, and only with `"done"`; the answer's
+     * `localStorage` holds the ones that exist (key to value), at most 65,536 characters of keys and values together (what does not fit
+     * is left out, never cut). `storeAs` keeps to the cookies: these values come back to your script. Kino's sheet lists the keys.
+     * A Kino that does not read localStorage ignores this option and answers no `localStorage`: check for it before relying on it.
+     */
+    localStorage?: string[];
     /** The page's HTML as it stands, at most 2,000,000 characters (as `kino.browser.page`). */
     html?: boolean;
     finalUrl?: boolean;
@@ -2597,10 +3221,12 @@ interface KinoVisualBrowserOptions {
 interface KinoVisualBrowserResult {
   /** `"done"`: the person pressed Listo or your `doneWhen` was met. `"closed"`: they closed the window (or said No to the sheet). `"timeout"`: `timeoutMs` passed. */
   status: "done" | "closed" | "timeout";
-  /** The window's last address, when `collect.finalUrl` was true and it is still on your hosts. */
+  /** The window's last address, when `collect.finalUrl` was true and it is still on your declared hosts (or any public host with an approved `"fetchHosts": "any"`). */
   finalUrl?: string;
   /** The cookies asked for in `collect.cookies` (name to value), only with `"done"` and without `storeAs`. */
   cookies?: Record<string, string>;
+  /** The localStorage values asked for in `collect.localStorage` (key to value; a key the page did not have is absent), only with `"done"`. */
+  localStorage?: Record<string, string>;
   html?: string;
   /** With `storeAs`: true when Kino keeps the cookies for you (false when none of the named ones existed: nothing was stored). */
   stored?: boolean;
@@ -2631,7 +3257,12 @@ interface KinoBrowserCaptureOptions {
   /**
    * Kino 0.9.54: a cookie name (an HTTP token, e.g. `"cf_clearance"`) the page must also hold for its current host.
    * Without `match` no request is needed: the page ends as soon as the cookie is there (a cookie-only page). Kino never
-   * autoplays or taps a page that waits for a cookie. With `captureAll` it needs a `match`.
+   * autoplays or taps a page that waits for a cookie. With `captureAll` it needs a `match`. A capture with
+   * `waitForCookie` WAITS THROUGH an auto-clearing challenge (Cloudflare's managed check) instead of ending at once on
+   * its human-check widget: it keeps polling for the cookie (and any matching media) until the cookie is there or the
+   * timeout runs out, so a challenge that clears by itself lets the stream through. A real captcha that needs a person
+   * never clears on its own, so the capture simply times out (a plain `kino.browser.capture` without `waitForCookie`
+   * still ends at once with `blocked` on a human check).
    */
   waitForCookie?: string;
   /** Kino 0.9.54: a page that runs out of time answers what it had, with `timedOut: true`, instead of throwing `timeout`. */
@@ -2767,9 +3398,10 @@ interface KinoNotice {
   textEn?: string;
   /**
    * Where a tap goes: your own screen at a route (`{ screen: { route?, args? } }`), or a title (`{ title: {...} }`,
-   * `{ titleByIds: {...} }`, which open your screen's root for now). Anything else is dropped: the tap opens your screen.
+   * `{ titleByIds: {...} }`, which open your screen's root for now), or (apiVersion 35, additive) one chapter of another plugin's
+   * series (`{ episode: {...} }`, [KinoScreenEpisode]): the tap plays it there. Anything else is dropped: the tap opens your screen.
    */
-  go?: { screen: { route?: string; args?: Record<string, unknown> } } | { title: { ref: string; kind: string; id?: string; title?: string } } | { titleByIds: KinoScreenTitleByIds };
+  go?: { screen: { route?: string; args?: Record<string, unknown> } } | { title: { ref: string; kind: string; id?: string; title?: string } } | { titleByIds: KinoScreenTitleByIds } | { episode: KinoScreenEpisode };
 }
 
 /**
@@ -2850,6 +3482,84 @@ interface StoreSearchArg {
   cursor?: string;
 }
 
+/** What a handle of the `files` capability is (apiVersion 21): the kind a file has, from its mime type and then its extension. */
+type KinoFileKind = "video" | "audio" | "book" | "image" | "subtitle" | "other";
+
+/** A file the person picked (apiVersion 21). `id` is opaque: Kino keeps where the file is, you never see an address. */
+interface KinoFile {
+  id: string;
+  name: string;
+  /** Bytes. */
+  size: number;
+  mime: string;
+  kind: KinoFileKind;
+  /** True when the bytes were copied into your plugin's own store (`copy: true`); false: a reference to the original. */
+  copied: boolean;
+  /** Milliseconds since 1970 when the person picked it. */
+  addedAt: number;
+  /** The id of the folder it came from, for a file listed inside a picked folder. */
+  folder?: string;
+}
+
+/** A folder the person picked (apiVersion 21): one grant for everything under it. */
+interface KinoFileFolder {
+  id: string;
+  name: string;
+  addedAt: number;
+}
+
+/** The error codes of `kino.files`: `unavailable` (no picker on this device, or no press), `not_allowed` (a pick from a call the person did not start), `busy`, `timeout`, `invalid_request`, `gone` (moved, deleted or the grant lost), `too_large`, `denied` (not your handle), `quota`. */
+type KinoFilesErrorCode = "unavailable" | "not_allowed" | "busy" | "timeout" | "invalid_request" | "gone" | "too_large" | "denied" | "quota";
+
+/** What you tell Kino about one element the person is part way through (apiVersion 22, capability "progress"). */
+interface KinoProgressSet {
+  /** The element: 1 to 128 characters of `A-Z a-z 0-9 . _ ~ -`, unique within your plugin (a chapter, a book, an episode). */
+  id: string;
+  /** How far along the element is as a whole, 0 to 1; you decide what "whole" is. */
+  fraction: number;
+  /** The element's title, for your own shelf (at most 200 characters). Optional. */
+  title?: string;
+  /** A short line about where the person is, at most 80 characters: "Cap. 87 · hoja 12 de 40". */
+  label?: string;
+  /** The same in English, at most 80 characters. */
+  labelEn?: string;
+  /** An image for your own shelf: an https address (the rule of a screen's Image) or a KinoImageRef of your imageSource capability. */
+  poster?: string | KinoImageRef;
+  /** Anything you need to come back to the place: any JSON value (a string, number, boolean, object or array), at most 1024 bytes once serialized. It is your own opaque data: Kino never reads it, it only hands it back as you set it (`get`, `list`). A `go.screen` route and args is the usual use. */
+  resume?: unknown;
+  /** True marks the element finished now. */
+  done?: boolean;
+  /** 0 to 1, default 0.9: Kino marks the element finished when `fraction` reaches this (unless you give `done`). */
+  doneAt?: number;
+}
+
+/** What `kino.progress.get` answers for an element you have set. */
+interface KinoProgressEntry {
+  /** The element's id (set by `list`; `get` answers the same shape). */
+  id: string;
+  fraction: number;
+  title?: string;
+  poster?: string;
+  label?: string;
+  /** The English line you set with `labelEn`. */
+  labelEn?: string;
+  resume?: unknown;
+  done: boolean;
+  /** Milliseconds since 1970 of the last `set`. */
+  updatedAtMs: number;
+}
+
+/** The options of `kino.progress.list`. */
+interface KinoProgressListOptions {
+  /** 1 to 100, default 50. */
+  limit?: number;
+  /** Only elements set at or after this time, milliseconds since 1970; a finite number >= 0. */
+  sinceMs?: number;
+}
+
+/** The error codes of `kino.progress`: `not_allowed` (the plugin does not declare the capability, the call is in a scheduled job that runs for a profile other than the active one, or Kino could not keep it right now), `bad_request` (a bad id, fraction, label, poster or doneAt), `too_large` (the `resume` is over 1024 bytes). */
+type KinoProgressErrorCode = "not_allowed" | "bad_request" | "too_large";
+
 /** What `kino.coins.balance()` answers (apiVersion 16). */
 interface KinoCoinsBalance {
   /** The person's Kino coins now. */
@@ -2882,6 +3592,48 @@ interface KinoIdentityOptions {
   challenge?: string;
 }
 
+/**
+ * One track of the music queue (apiVersion 32): what `kino.player.queue.list()` answers; `queueId` is Kino's own, stable while the
+ * queue lives and never reused by a later queue.
+ */
+interface KinoQueueEntry {
+  queueId: string;
+  /** Your own reference for it: what Kino hands to your `resolve` to play it. */
+  ref: string;
+  title: string;
+  artist?: string;
+  still?: string;
+  runtimeMinutes?: number;
+  ids?: { tmdb?: number; imdb?: string; mbid?: string; isrc?: string };
+}
+
+/**
+ * The queue of your music that plays now (apiVersion 32): the track playing, what comes next, and what played (oldest first). A
+ * window around the track playing: at most the next 500 and the last 100 played (an album's or podcast's own tracks are never cut
+ * from the queue itself, so it can hold thousands); `upcomingTotal` and `historyTotal` say how many there are in all.
+ */
+interface KinoQueueState {
+  current: KinoQueueEntry;
+  /** The next tracks, at most 500 (the first `upcoming.length` of `upcomingTotal`). */
+  upcoming: KinoQueueEntry[];
+  /** The tracks played last, at most 100, oldest first (the last `history.length` of `historyTotal`). */
+  history: KinoQueueEntry[];
+  /** How many tracks are upcoming in all: more than `upcoming.length` when the window cut some. */
+  upcomingTotal: number;
+  /** How many tracks were played in all: more than `history.length` when the window cut some. */
+  historyTotal: number;
+}
+
+/** A track you put in the queue: what an `episodes` entry is today (`ref` is required). */
+interface KinoQueueTrack {
+  ref: string;
+  title?: string;
+  artist?: string;
+  still?: string;
+  runtimeMinutes?: number;
+  ids?: { tmdb?: number; imdb?: string; mbid?: string; isrc?: string };
+}
+
 /** What `kino.identity.telegram` answers (apiVersion 15). */
 interface KinoIdentity {
   /**
@@ -2893,9 +3645,11 @@ interface KinoIdentity {
   /**
    * The gate token Kino's bot signed for this device (`base64url(payload).base64url(Ed25519 signature)`). It still carries the
    * Telegram account, so your server can verify it with the bot's public key; a per-audience token from the bot is the
-   * planned fix. A credential: never log or show it.
+   * planned fix. A credential: never log or show it. Present only for a plugin signed with one of contract.json
+   * `kinoIdentity.tokenAuthors` (`07DA-B67F-2ACF-B4D3`, Kino's own; `E04E-EA25-1A34-290E`, a second author key Kino trusts like its own, from
+   * Kino 0.9.88); any other author gets the `id` and, with a challenge, the attestation, but never the token.
    */
-  token: string;
+  token?: string;
   /** With a challenge: the public key (X.509 SubjectPublicKeyInfo DER, base64url without padding) of Kino's key for your plugin on this install. */
   deviceKey?: string;
   /**
@@ -3193,6 +3947,15 @@ declare namespace kino {
    * person approved its red consent line. `false` otherwise; `undefined` on an older Kino (keep your own fallback).
    */
   const fetchAnyHost: boolean | undefined;
+  /** Kino 0.9.95+: `true` when `kino.fetch` honours the `connectTo` option; `undefined` on an older Kino (the option is then ignored). */
+  const fetchConnectTo: boolean | undefined;
+  /**
+   * Your plugin's FEATURE apiVersion on this Kino: your manifest's `apiVersion`, or the highest key of your
+   * `enhancements` this Kino applied, whichever is higher. A feature gated on it (such as `clockLive`, apiVersion 27)
+   * is on exactly when this is high enough, so you can keep a lower base for older Kino and still use it here.
+   * Kino 0.9.88, additive: `undefined` on Kino 0.9.87 and older (which have no `clockLive`).
+   */
+  const pluginApiVersion: number | undefined;
   /**
    * apiVersion 17: whether Kino's own row of one of the plugin's jobs is on, so a screen knows whether to ask (`enableJob`). Only
    * inside `screen` and `screenEvent`; anywhere else, a job included, it throws `not_allowed`. Undefined below apiVersion 17.
@@ -3255,6 +4018,18 @@ declare namespace kino {
   function tmdb(path: string, params?: Record<string, string | number | boolean>): Promise<any>;
 
   /**
+   * Kino 0.9.84, no new apiVersion (feature-detect with `typeof kino.image === "object"`): `thumbnail(url, { maxWidth?, maxBytes? })`
+   * downloads an `https` picture under THIS plugin's own `kino.fetch` rules (its hosts, https only, never the home network, its
+   * request budget; capped at 5 MB) and answers a small JPEG as `"data:image/jpeg;base64,…"`. `maxWidth` 32 to 400 (default 200),
+   * `maxBytes` 2048 to 32768 (default 16384). At most 20 calls a minute. Throws `bad_request`, `host_not_allowed`, `not_found`,
+   * `network`, `timeout`, `too_large`, `not_image`, `rate_limited`, `not_allowed` (from `sign()`). Under the Node kit it only
+   * passes a JPEG/PNG that is already small enough through (else `kit_unsupported`); `KINO_THUMBNAIL_FIXTURE=<file>` answers a file.
+   */
+  namespace image {
+    function thumbnail(url: string, options?: { maxWidth?: number; maxBytes?: number }): Promise<string>;
+  }
+
+  /**
    * Kino 0.9.71, apiVersion 11, needs `"nuvio"` in the manifest's `capabilities` (a declarative capability; the consent sheet says "Instala y usa
    * scrapers de Nuvio del repositorio que indica para buscar enlaces"; check `typeof kino.nuvio === "object"` first). EXPERIMENT. You name
    * your Nuvio repositories in the manifest's `nuvioRepos` (1 to 4, `owner/repo`; the capability needs it) and `kino.nuvio` refuses any other (`not_allowed`).
@@ -3272,6 +4047,8 @@ declare namespace kino {
     /**
      * Makes sure each scraper in `scrapers` (at most 12) is installed, installing the missing ones one after another (up to 45 s each). A scraper that
      * cannot be installed is in `failed` (`refused` for a torrent-based one, `not_found`, `timeout`, `failed`) and the rest go on.
+     * `removed`: the person deleted this scraper (or its whole repository) and has not installed it again, so Kino never reinstalls it
+     * for a plugin; drop it from what you offer (an older Kino never sends this code).
      */
     function use(query: { repo: string; scrapers: string[] }): Promise<{ ready: string[]; failed: { id: string; code: string; message: string }[] }>;
     /** The scrapers of `repo` that are installed and on right now (18+ ones are never listed), in install order. */
@@ -3391,6 +4168,64 @@ declare namespace kino {
   }
 
   /**
+   * apiVersion 28, capability "vault" (requires "identity", so it rides on identity's red consent line): read your plugin's OWN
+   * sealed secret from the Kino secrets vault with `kino.vault.get()`. Kino runs the whole exchange from inside — it mints a
+   * challenge, attests your plugin exactly as `kino.identity` does (a per-plugin pseudonym, a device-key signature, your author
+   * fingerprint and code hash, and the gate token for a trusted author so the vault can verify group membership live) and reads
+   * the secret the vault resolves for YOUR `(pluginId, author)`. You never see the vault's address, the challenge nor the scope
+   * the vault resolves by, so you can only ever read your own secret. The answer is whatever JSON you registered as the secret.
+   * Only inside a call the person started from `screen`, `screenEvent` or `panelAction` (never a timer tick, a job, Home or
+   * search), 6 a minute. Rejects with a KinoError whose `code` is `permission_denied`, `not_member` (not in the Kino group, or
+   * the plugin's scope does not match), `not_found` (no secret registered for this plugin), `rate_limited`, `unavailable` or
+   * `not_available` (this device has no Telegram validation, or the secrets service could not be reached). Present on every
+   * apiVersion 28 runtime: feature-detect with `typeof kino.vault === "object"`.
+   */
+  namespace vault {
+    function get(): Promise<any>;
+  }
+
+  /**
+   * apiVersion 31, capability "manage" (a red consent line, approved once): keep the person's other plugins of YOUR GitHub owner
+   * up to date. Only when your plugin is pinned to an author key and installed from a GitHub repository; it manages the plugins of
+   * that owner pinned to that same key (or to none yet: the update brings it). An update signed with your key installs with no
+   * consent sheet, new hosts and permissions included; an unsigned one only when it asks for nothing new. Usable from a `job`
+   * too. Rejects with `permission_denied`, `bad_request`, `rate_limited` (one pass every 10 minutes) or `auto_update_off`
+   * (the person switched automatic plugin updates off). Feature-detect with `typeof kino.manage === "object"`.
+   */
+  namespace manage {
+    /** What is installed of your author and the update the last check found (no network), plus the last pass's outcome. */
+    function updates(): Promise<KinoManagedUpdates>;
+    /** Starts one pass on Kino's side (it outlives a job's run) and answers at once; read the outcome in a later `updates()`. */
+    function updateAll(opts?: { only?: string[] }): Promise<{ started: boolean; running: boolean }>;
+  }
+
+  /**
+   * apiVersion 32, capability "queue": the queue of YOUR music that plays now (Kino draws no queue: you show it however you want).
+   * `list()` answers from any call of yours while your music plays; a write (`add`, `remove`, `move`, `playAt`, `clear`) only inside a
+   * call the person started with a press: your `screenEvent`, your `panelAction` (a press or a submit, not a change) or your
+   * `playerSlotAction` (never `playerEvent`, a refresh, a timer, a job or a change; not even with `playerControl`). Each write resolves
+   * to the new queue. At most 50 tracks in one `add` and 500 upcoming. Rejects with a KinoError whose `code` is `not_allowed` (no
+   * approved "queue" capability, switched off, or a write outside the person's press), `not_playing` (none of your music plays now),
+   * `invalid_request` (also a `playAt` to a track you added while Kino casts: those play on this device only), `not_found` (no such
+   * `queueId`) or `too_many`. Feature-detect with `typeof kino.player === "object"`.
+   */
+  namespace player {
+    namespace queue {
+      function list(): Promise<KinoQueueState>;
+      /** `position` is `"next"` (right after the track playing) or `"end"` (the default). */
+      function add(tracks: KinoQueueTrack[], options?: { position?: "next" | "end" }): Promise<KinoQueueState>;
+      /** Not the track playing. */
+      function remove(queueId: string): Promise<KinoQueueState>;
+      /** `toIndex` counts within the upcoming tracks (0 plays next). */
+      function move(queueId: string, toIndex: number): Promise<KinoQueueState>;
+      /** Plays that track now; what is before it counts as skipped. */
+      function playAt(queueId: string): Promise<KinoQueueState>;
+      /** Clears the upcoming tracks; the one playing stays. */
+      function clear(): Promise<KinoQueueState>;
+    }
+  }
+
+  /**
    * apiVersion 15, capability "notifications" (a plain consent line, approved by the person, revocable in Ajustes): short notices
    * in the Home bell, from your `screen`, `screenEvent` or scheduled `job`. 20 posts an hour, 30 kept, 30 days; the same `id`
    * replaces a notice (unread again). Rejects with a KinoError whose `code` is `permission_denied`, `rate_limited` or
@@ -3420,17 +4255,126 @@ declare namespace kino {
   }
 
   /**
+   * apiVersion 21, capability "files" (a plain consent line): files that are on the person's device. `pick` and `pickFolder` open
+   * Kino's picker and only run from a press of the person's (a settings action, a `panelAction`, or a `screenEvent` that follows a
+   * tap or submit); everything else needs no press, because a handle exists only for what the person picked. You get opaque
+   * handles, never an address. By default a handle is a reference (the file stays where it is; a moved or deleted file rejects with
+   * `gone`); `pick({ copy: true })` copies the bytes into your plugin's own store instead (up to 64 MB a file, 1 GB in all).
+   * `read` and `readText` take a range (`start`, `end` exclusive), at most 2,000,000 bytes a call, like `kino.fetch`'s `maxBytes`:
+   * read a big book by its parts. `url(id)` is a `kino-file:<id>` address a stream or an audio track may carry, so the player
+   * plays the file; the host rules do not apply to it. Nothing here uploads or sends anything. Rejects with a KinoError whose
+   * `code` is a [KinoFilesErrorCode]. Present on every apiVersion 21 runtime that declares the capability: feature-detect with
+   * `typeof kino.files === "object"` (an older Kino has none).
+   */
+  namespace files {
+    /** Opens the picker; resolves to the handles the person picked (an empty list when they cancel). */
+    function pick(options?: { kinds?: KinoFileKind[]; multiple?: boolean; copy?: boolean }): Promise<KinoFile[]>;
+    /** Opens the folder picker; resolves to the folder, or null when the person cancels. */
+    function pickFolder(options?: { kinds?: KinoFileKind[] }): Promise<KinoFileFolder | null>;
+    /** Your handles, newest first; with `folder`, the files under that picked folder. */
+    function list(options?: { folder?: string; kinds?: KinoFileKind[] }): Promise<KinoFile[]>;
+    /** The folders the person picked for you. */
+    function folders(): Promise<KinoFileFolder[]>;
+    function info(id: string): Promise<KinoFile>;
+    /** Bytes `start` to `end` (exclusive, clamped to the file), at most 2,000,000. */
+    function read(id: string, range?: { start?: number; end?: number }): Promise<Uint8Array>;
+    /** The same range as UTF-8 text. */
+    function readText(id: string, range?: { start?: number; end?: number }): Promise<string>;
+    /** Drops the handle (and the copy of an imported file). */
+    function forget(id: string): Promise<void>;
+    /** `kino-file:<id>`: for a stream's or an audio track's `url`. */
+    function url(id: string): string;
+  }
+
+  /**
+   * apiVersion 22, capability "progress" (no approval line: it keeps only your plugin's own data about the person's own reading):
+   * tell Kino how far along the person is in something that is not a video. Kino draws nothing from it (no Home row, no card):
+   * you build your own shelf (a "keep reading" row on your screen) from `list`, and `resume` is your own opaque data (up to 1 KB)
+   * that Kino never reads.
+   * Call `set` as often as you like, even on every page: Kino keeps the latest per element and writes at most every 2 seconds
+   * (and when the screen closes or the app goes to the background); at most 20 calls a second, the rest are coalesced, not
+   * errors; 500 elements per plugin, the oldest by last activity dropped. An element is finished with `done: true` or when
+   * `fraction` reaches `doneAt` (default 0.9); a later `set` with a lower fraction reopens it. A scheduled job may call it, but
+   * not a job that runs for a profile other than the active one (`perProfile` jobs): there it rejects with `not_allowed`. Rejects with a
+   * KinoError whose `code` is a [KinoProgressErrorCode]. Feature-detect with `typeof kino.progress === "object"` (an older Kino
+   * has none); declare the capability as an enhancement (`enhancements["22"]`) to keep running on a Kino that does not have it.
+   *
+   * @example
+   * // A reader: save the place on each page that is turned.
+   * async function onPage(chapter, page, pages) {
+   *   await kino.progress.set({
+   *     id: "ch-" + chapter.id,
+   *     title: chapter.mangaTitle,
+   *     fraction: page / pages,
+   *     label: "Cap. " + chapter.number + " · hoja " + page + " de " + pages,
+   *     labelEn: "Ch. " + chapter.number + " · page " + page + " of " + pages,
+   *     poster: chapter.cover,
+   *     resume: { screen: "reader", args: { chapter: chapter.id, page } },
+   *   });
+   * }
+   */
+  namespace progress {
+    /** Saves how far along an element is. Resolves when Kino has taken it (not when it is on disk). */
+    function set(entry: KinoProgressSet): Promise<void>;
+    /** What you last set for the element, or null when there is none (or the person cleared it). */
+    function get(id: string): Promise<KinoProgressEntry | null>;
+    /** Forgets the element. */
+    function clear(id: string): Promise<void>;
+    /**
+     * Your elements, the most recently set first. `limit` 1 to 100 (default 50); `sinceMs` a finite number >= 0 keeps only those
+     * set at or after that time (milliseconds since 1970). Finished elements are included (see `done`).
+     */
+    function list(options?: KinoProgressListOptions): Promise<KinoProgressEntry[]>;
+  }
+
+  /**
    * apiVersion 20, the plugin protocol (the manifest's `consumes`): asks a door another plugin opens, through Kino. `alias` is a
    * key of your `consumes`, `call` a name it lists, `arg` JSON (up to 64 KB) matching the call's `in`. Resolves to the answer
    * validated against the call's `out`; rejects with an Error whose `code` is a [KinoProtocolErrorCode]: `provider_missing` (not
    * installed, or 18+ while your plugin is not), `not_declared`, `bad_input`, `bad_output`, `rate_limited` (30 calls in any 10 s
-   * per provider door), `timeout` (10 s) or `provider_failed`. `arg` reaches the provider, which may send it to its own hosts. Usable wherever the other services are (`screen`, `screenEvent`...); rejects `not_allowed` in a background
-   * `job`. Declare the provider in `recommends` and offer `go.installPlugin` while it is missing. A stream is switched on with
+   * per provider door), `timeout` (10 s) or `provider_failed`. `arg` reaches the provider, which may send it to its own hosts. Usable wherever the other services are (`screen`, `screenEvent`...). In a background
+   * `job` (apiVersion 35, Kino 0.9.94, additive; an older Kino rejects `not_allowed`) `call`, `callAll` and `providers` work too,
+   * each one of the run's requests (a `callAll` once; past them `rate_limited`), the run's 20 s still running while a provider
+   * answers; `setup` and `setupStatus` stay `not_allowed` there, and so does all of it in a `perProfile` turn of a profile not in
+   * use. A store's `storeSync` may call them the same way, charged to its own 40 requests. Declare the provider in `recommends` and offer `go.installPlugin` while it is missing. A stream is switched on with
    * the state flag `state.protocol.<alias>.<stream> = true` and arrives as the screenEvent `protocol` ([KinoProtocolEventArg]).
    * Feature-detect with `typeof kino.plugins === "object"`.
    */
   namespace plugins {
     function call(alias: string, call: string, arg?: unknown): Promise<unknown>;
+    /**
+     * apiVersion 30: asks Kino to set up the plugin installed from `repo` (a plain GitHub `owner/name`), writing only the
+     * `inputs` its manifest declares in `setup.inputs` (a select's value among the declared options, a toggle's a boolean, a
+     * text's a string; never a setting with `unlockWith`). Kino asks the person first ("<your plugin> quiere configurar
+     * <target>", both installed names and each input in the target's own labels). Resolves as soon as the setup has started,
+     * `{ state: "SETTING_UP" }` (or `"READY"` when it already was and you gave no inputs): follow it with `setupStatus`, e.g.
+     * from a screen timer; the setup goes on under Kino if your screen closes. Only from a call the person started
+     * (`screen`, `screenEvent`, `panelAction`), never a timer's tick, Home, search, a job or your own `setupRun`. Rejects with a
+     * [KinoSetupErrorCode]: `not_installed` (not installed, switched off, or 18+ while your plugin is not), `no_setup`,
+     * `bad_request` (an input it does not declare, a bad value, your own repo), `refused` (the person said no),
+     * `permission_denied` (not the person's call, or an 18+ target while the 18+ lock is closed), `busy` (another question is
+     * up, or its setup already runs and you gave inputs), `rate_limited`
+     * (4 in any 10 s) or `timeout` (nobody answered in 120 s). Feature-detect with `typeof kino.plugins.setup === "function"`.
+     */
+    function setup(repo: string, inputs?: Record<string, string | boolean>): Promise<KinoSetupStarted>;
+    /**
+     * apiVersion 30: where the setup of the plugin installed from `repo` stands on this device, as Kino last heard it (no call
+     * to that plugin): `{ ready, running, progress?, label? }` ([KinoPluginSetupStatus]). From any call (a screen timer's tick
+     * too), 30 in any 10 s; rejects with `not_installed`, `no_setup`, `bad_request` or `rate_limited` like `setup`.
+     */
+    function setupStatus(repo: string): Promise<KinoPluginSetupStatus>;
+    /**
+     * apiVersion 31: `call` of every installed plugin a `consumes` entry by `author` covers, all at once (at most 32), each
+     * with its own limits (10 s, 64 KB, 30 calls in any 10 s per door). Resolves with one entry per provider, in name order:
+     * `{ repo, id, name, ok: true, value }` or `{ repo, id, name, ok: false, code }` — one plugin failing never fails the
+     * rest. `opts.only` asks just those repositories (plain `owner/name`). Rejects with `not_declared` or `bad_input` (the
+     * alias names a single repo: use `call`). Feature-detect with `typeof kino.plugins.callAll === "function"`.
+     */
+    function callAll(alias: string, call: string, arg?: unknown, opts?: { only?: string[] }): Promise<KinoCallAllEntry[]>;
+    /**
+     * apiVersion 31: the installed, usable plugins a `consumes` entry by `author` covers, in name order, without calling them.
+     */
+    function providers(alias: string): Promise<KinoProviderInfo[]>;
   }
 
   /**
@@ -3510,6 +4454,14 @@ declare namespace kino {
     const names: readonly string[];
     const widgets: readonly string[];
     const version: number;
+    /**
+     * Kino 0.9.88, additive, no new apiVersion: `true` when this Kino draws a screen's
+     * pictures over http too (an `Image`'s `url`, a `heroCard`'s `image` and `logo`, a `CircleAvatar`'s `image`, a title's
+     * `poster` and `backdrop`), on a public host by a poster's rule (never the home network, a private IP address or a name
+     * without a dot), so an IPTV panel's http channel logos show. `undefined` on an older Kino, which keeps them https-only:
+     * there, send an https address or nothing. Their `headers` still go only with an https picture. The Node kit says `true`.
+     */
+    const httpImages: true | undefined;
   }
 
   /**
@@ -3531,7 +4483,7 @@ declare namespace kino {
     /**
      * apiVersion 6, with `"browser": "pages"` in the manifest (`true` is capture-only and answers `not_allowed` here; the
      * person approves "Puede abrir páginas web ocultas para mostrar contenido y
-     * encontrar el video", in red): from `search`, `home`, `browse`, `episodes`, `section` or `resolve`, only
+     * encontrar el video", in red): from `search`, `home`, `browse`, `episodes`, `section`, `resolve` or `lyrics` (apiVersion 19: the lyrics the person opened; its 10 s call needs a `timeoutMs` of about 7000), only
      * while the person is using the app (never a background call), loads `url` in the same hidden web view and returns its
      * HTML once the page is past the site's automatic browser check (Cloudflare's "Just a moment…") and matches `waitFor`.
      * Kino never clicks, taps, types or scrolls in it and never solves a captcha: a page that asks for a human answers
@@ -3629,6 +4581,17 @@ declare namespace kino {
    * Both item limits hold at once: 100,000 items fit only at about 670 bytes of file per item on average (measured with a
    * 50-character title: about 370 bytes with no `data`, about 920 with 500 bytes of `data`, about 4,850 with 4,000 bytes,
    * so only about 13,800 items at that size). Keep `data` small.
+   *
+   * Large catalog: a manifest with `"catalogLarge": true` beside the `catalog` capability (Kino 0.9.94, additive: no new
+   * apiVersion; an older Kino ignores the key and keeps the normal limits) gets at most 1,000,000 items in a file of at most
+   * 512 MiB (contract.json `catalog.large`), for a catalog that stores every episode as its own item. Every other limit stays
+   * as above. Each `upsert` is then refused with `"limit"` ("kino.catalog.upsert: the device is low on free space
+   * (catalogLarge needs 500 MiB free)") while the device has less than 500 MiB free. No consent line, no approval. Without
+   * the `catalog` capability the manifest is refused.
+   *
+   * In a background job (Kino 0.9.95, additive): a job may call `kino.catalog`, so a large catalog applies its updates without the
+   * screen open; a `catalogLarge` plugin's job gets 60 s, 20 requests, 8 MB of answers and 4 MB in `kino.storage`. In a `perProfile`
+   * turn of a profile that is not the one in use it rejects with `not_allowed`; an older Kino rejects it in any job.
    *
    * Every refusal is a KinoError whose `code` says what to do: `"invalid_request"` (a wrong shape or type: fix the call),
    * `"too_large"` (one value or one batch over its limit, named in the message: split it or shorten it), `"limit"` (the
@@ -3744,11 +4707,38 @@ declare namespace kino {
   }
 
   /**
+   * `kino.theme` (apiVersion 37, Kino 0.9.96): offers the person an image as their Kino theme, as `go.applyImageTheme` does, but as
+   * a call that tells you the answer. Kino shows its own sheet (name, preview, Usar or Cancelar); nothing changes without the
+   * person's yes. It exists only for a plugin at apiVersion 37 or later (declared, or by `enhancements["37"]`): feature-test with
+   * `typeof kino.theme?.applyFromUrl === "function"`.
+   *
+   * Both resolve with `{ applied: true }` or `{ applied: false, error }`, `error` one of `"cancelled"` (the person said no),
+   * `"busy"` (another request is on screen), `"timeout"` (no answer in 120 s), `"not_allowed"` (not called from the person's own
+   * press: only a `screenEvent` that follows a tap or submit, or a settings `action`; never a `panelAction`, a screen's `open`, a
+   * timer, a change or a job), `"refused"` (an 18+ or kids or locked profile) and `"failed"` (download, decode, a host you did not
+   * declare, too large). A request that is not valid throws a TypeError naming the field.
+   *
+   * @example
+   *   const r = await kino.theme.applyFromUrl({ url: "https://konachan.com/image/abc.jpg",
+   *     colors: { primary: "#FB7299", background: "#0E0E0E" }, name: "Wallpaper de Anime", fit: "cover", dim: 0.4 });
+   *   const r2 = await kino.theme.applyFromImage({ base64: "data:image/jpeg;base64,/9j/4AAQ...", name: "Mi Wallpaper" });
+   */
+  namespace theme {
+    /** `url`: https, at most 2048 characters, on a host in your manifest's `hosts`; Kino fetches it (10 MB, 15 s; JPEG, PNG or WebP). */
+    function applyFromUrl(options: KinoThemeOptions & { url: string }): Promise<KinoThemeResult>;
+    /** `base64`: at most 1,400,000 bytes decoded, with or without a `data:image/jpeg|png|webp;base64,` prefix (without one, give `mime`). */
+    function applyFromImage(options: KinoThemeOptions & { base64: string; mime?: "image/jpeg" | "image/png" | "image/webp" }): Promise<KinoThemeResult>;
+  }
+
+  /**
    * `kino.visualBrowser` (apiVersion 20, manifest `"visualBrowser": true`): a browser WINDOW THE PERSON SEES AND DRIVES, to sign in,
    * solve a challenge or accept a site's terms. `kino.browser` is hidden and nobody can type in it; this is the same idea with a
    * window. It exists only for a plugin whose manifest declares the key (otherwise `kino.visualBrowser` is undefined, as on a Kino
    * before it: write `kino.visualBrowser?.available`), and `available` is false on the desktop and on a device without a WebView (a TV has one: it works there with the remote, experimental, and a page with pointer-only controls may be hard to reach): keep your other way
    * (pasting the cookies into a `password` setting, say).
+   *
+   * The window may only visit your manifest `hosts`; with `"fetchHosts": "any"` approved (Kino 0.9.96) also any public https host
+   * (default port, a name with a dot, never the local network), and `collect` reads from every host it was on.
    *
    * What the person sees: Kino's own sheet first, EVERY time, naming your plugin, the sites (your manifest `hosts`), the cookie
    * NAMES you asked for, whether the window will identify itself as a regular browser or with your own string, and whether Kino
@@ -3818,7 +4808,7 @@ declare namespace kino {
      * "invalid crypto operation" (write zero as "0").
      */
     function modPow(base: string, exp: string, mod: string): string;
-    /** apiVersion 13: inflates a gzip stream (input base64 by default, output utf8 by default); the output is at most 5 MB. */
+    /** apiVersion 13: inflates a gzip stream (input base64 by default, output utf8 by default); the input is at most 5 MB and the output at most 15 MB. */
     function gunzip(data: string, options?: { inputEncoding?: KinoEncoding; outputEncoding?: KinoEncoding }): string;
     /**
      * apiVersion 13 (Kino's own version, not the manifest's: feature-detect with `typeof kino.crypto.convert === "function"`):
@@ -3828,6 +4818,12 @@ declare namespace kino {
      * encoding with `unknown encoding: <name>`. A sealed value is refused.
      */
     function convert(data: string, from: KinoEncoding, to: KinoEncoding): string;
+    /**
+     * apiVersion 13, added in Kino 0.9.95 (feature-detect with `typeof kino.crypto.xor === "function"`): `data` XORed with `key`
+     * repeated over its length, natively (no JavaScript loop over the bytes). `data` read with `inputEncoding` and `key` with `keyEncoding`
+     * (default utf8), answer `outputEncoding` (default base64). Data and key must be non-empty; at most 5 MB. A sealed value is refused.
+     */
+    function xor(data: string, key: string, options?: { inputEncoding?: KinoEncoding; keyEncoding?: KinoEncoding; outputEncoding?: KinoEncoding }): string;
     /**
      * apiVersion 13 (Kino's own version, not the manifest's: feature-detect with `typeof kino.crypto.aesIgeVerify === "function"`):
      * AES-256-IGE decryption (as `aesIge("decrypt", ...)`) checked by a MAC in the same call: the SHA-256 digest of

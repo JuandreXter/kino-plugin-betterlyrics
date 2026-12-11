@@ -116,11 +116,11 @@ test("word-synced TTML becomes ascending line-synced lyrics", async () => {
 
   assert.equal(result.label, "Better Lyrics");
   assert.deepEqual(result.synced, [
-    { ms: 1250, text: "Hello world" },
-    { ms: 2750, text: "Offset & decoded" },
-    { ms: 3500, text: "Second line" },
+    { ms: 1250, text: "Hello world", endMs: 2000, words: [ { ms: 1250, endMs: 1500, text: "Hello " }, { ms: 1500, endMs: 2000, text: "world " } ] },
+    { ms: 2750, text: "Offset & decoded", endMs: 3500 },
+    { ms: 3500, text: "Second line", endMs: 5000, words: [ { ms: 3500, endMs: 4000, text: "Second line " } ] },
   ]);
-  assert.equal("words" in result.synced[0], false);
+  assert.equal("words" in result.synced[0], true);
   assert.equal("plain" in result, false);
 });
 
@@ -215,8 +215,8 @@ test("no lyrics answers null instead of an error", async () => {
 test("a primary rate limit is reported as rate_limited", async () => {
   installKino({
     primary: reply(429, "Too Many Requests"),
-    kugou: reply(200, { lyrics: LRC }),
-    qq: reply(200, { lyrics: QRC }),
+    kugou: reply(404, { error: "no lyrics" }),
+    qq: reply(404, { error: "no lyrics" }),
   });
 
   await assert.rejects(

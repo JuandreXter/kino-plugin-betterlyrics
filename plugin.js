@@ -5,39 +5,63 @@ const MAX_LINES = 800;
 const MAX_LINE_CHARS = 300;
 const MAX_PLAIN_CHARS = 20000;
 
+function hasWords(answer) {
+  return !!(answer && Array.isArray(answer.synced) && answer.synced.some((line) => Array.isArray(line && line.words) && line.words.length > 0));
+}
+
 export async function lyrics(query) {
   const song = normalizeQuery(query);
   if (!song.title && !song.artist) return null;
 
   const params = buildParams(song);
   const apiKey = readApiKey();
+
+  const answers = [];
+  let rateLimited = false;
+  let transient = false;
+  let definitive = false;
+
   const primary = await attempt("/getLyrics", params, apiKey, PRIMARY_TIMEOUT_MS);
-
-  if (primary.status === 429) {
-    fail("rate_limited", "Better Lyrics rate limit reached");
-  }
-
+  if (primary.status === 429) rateLimited = true;
+  if (isTransient(primary)) transient = true;
+  if (hasDefinitiveAnswer(primary)) definitive = true;
   const primaryAnswer = answerFrom(primary, "Better Lyrics", "ttml", song);
-  if (primaryAnswer) return primaryAnswer;
+  if (primaryAnswer) answers.push({ answer: primaryAnswer, priority: 0 });
+
+  // Unison (crowdsourced, word-synced TTML)
+  const unisonAnswer = await fetchUnison(song, FALLBACK_TIMEOUT_MS);
+  if (unisonAnswer) answers.push({ answer: unisonAnswer, priority: 1 });
+
+  // lrc.red (word-synced TTML)
+  const lrcRedAnswer = await fetchLrcRed(song, FALLBACK_TIMEOUT_MS);
+  if (lrcRedAnswer) answers.push({ answer: lrcRedAnswer, priority: 2 });
 
   const fallbacks = await Promise.all([
     attempt("/kugou/getLyrics", params, "", FALLBACK_TIMEOUT_MS),
     attempt("/qq/getLyrics", params, "", FALLBACK_TIMEOUT_MS),
   ]);
-
+  for (const r of fallbacks) {
+    if (r && r.status === 429) rateLimited = true;
+    if (isTransient(r)) transient = true;
+    if (hasDefinitiveAnswer(r)) definitive = true;
+  }
   const kugouAnswer = answerFrom(fallbacks[0], "Better Lyrics (Kugou)", "lrc", song);
-  if (kugouAnswer) return kugouAnswer;
-
+  if (kugouAnswer) answers.push({ answer: kugouAnswer, priority: 3 });
   const qqAnswer = answerFrom(fallbacks[1], "Better Lyrics (QQ)", "qrc", song);
-  if (qqAnswer) return qqAnswer;
+  if (qqAnswer) answers.push({ answer: qqAnswer, priority: 4 });
 
-  const results = [primary, fallbacks[0], fallbacks[1]];
-  if (results.some((result) => result.status === 429)) {
-    fail("rate_limited", "Better Lyrics rate limit reached");
+  if (answers.length > 0) {
+    answers.sort((a, b) => {
+      const aw = hasWords(a.answer) ? 0 : 1;
+      const bw = hasWords(b.answer) ? 0 : 1;
+      if (aw !== bw) return aw - bw;
+      return a.priority - b.priority;
+    });
+    return answers[0].answer;
   }
-  if (results.some(isTransient) && !results.some(hasDefinitiveAnswer)) {
-    fail("unavailable", "Better Lyrics could not be reached");
-  }
+
+  if (rateLimited) fail("rate_limited", "Better Lyrics rate limit reached");
+  if (transient && !definitive) fail("unavailable", "Better Lyrics could not be reached");
   return null;
 }
 
@@ -172,18 +196,65 @@ function parseTTML(xml) {
   let match;
 
   while ((match = paragraph.exec(String(xml)))) {
-    let ms = parseTime(getAttribute(match[1], "begin"));
+    const attrs = match[1];
+    const inner = match[2];
+    let ms = parseTime(getAttribute(attrs, "begin"));
     if (ms === null) {
-      const firstSpan = /<span\b([^>]*)>/i.exec(match[2]);
+      const firstSpan = /<span\b([^>]*)>/i.exec(inner);
       if (firstSpan) ms = parseTime(getAttribute(firstSpan[1], "begin"));
     }
     if (ms === null) continue;
 
-    const value = cleanLine(extractTTMLText(match[2]));
-    if (value) lines.push({ ms, text: value });
+    const value = cleanLine(extractTTMLText(inner));
+    if (!value) continue;
+
+    const line = { ms, text: value };
+    const lineEnd = parseTime(getAttribute(attrs, "end"));
+    if (lineEnd !== null) line.endMs = lineEnd;
+
+    // word timing (karaoke)
+    const allSpans = [];
+    const spanRe = /<span\b([^>]*)>([\s\S]*?)<\/span>/gi;
+    let sm;
+    while ((sm = spanRe.exec(inner))) {
+      const role = (getAttribute(sm[1], "ttm:role") || getAttribute(sm[1], "role")).toLowerCase();
+      allSpans.push({ index: sm.index, len: sm[0].length, attrs: sm[1], text: decodeEntities(stripTags(sm[2])), skip: role === "x-bg" });
+    }
+    const spanMatches = allSpans.filter((sp) => !sp.skip);
+    const hasTimed = spanMatches.some((sp) => parseTime(getAttribute(sp.attrs, "begin")) !== null);
+    if (hasTimed) {
+      const words = [];
+      for (let i = 0; i < spanMatches.length; i++) {
+        const sp = spanMatches[i];
+        const wBegin = parseTime(getAttribute(sp.attrs, "begin"));
+        if (wBegin === null) continue;
+        const wEnd = parseTime(getAttribute(sp.attrs, "end"));
+        const curIdx = allSpans.indexOf(sp);
+        let nextSpan = null;
+        for (let j = curIdx + 1; j < allSpans.length; j++) {
+          if (!allSpans[j].skip) { nextSpan = allSpans[j]; break; }
+        }
+        const nextStart = nextSpan ? nextSpan.index : inner.length;
+        const trailing = extractTTMLText(inner.slice(sp.index + sp.len, nextStart)).replace(/\s+/g, " ");
+        const wordText = sp.text + trailing;
+        if (!wordText.replace(/\s/g, "")) continue;
+        const w = { ms: wBegin, text: wordText };
+        if (wEnd !== null) w.endMs = wEnd;
+        words.push(w);
+      }
+      if (words.length > 0 && words.length <= 120) {
+        line.words = words;
+      }
+    }
+
+    lines.push(line);
   }
 
   return lines;
+}
+
+function stripTags(value) {
+  return String(value || "").replace(/<[^>]*>/g, "");
 }
 
 function extractTTMLText(fragment) {
@@ -348,7 +419,35 @@ function normalizeLines(source) {
     const key = rounded + "\u0000" + value;
     if (seen[key]) continue;
     seen[key] = true;
-    lines.push({ ms: rounded, text: value });
+    const line = { ms: rounded, text: value };
+
+    const endMs = Number(item && item.endMs);
+    if (Number.isFinite(endMs) && endMs >= ms) line.endMs = Math.round(endMs);
+
+    if (Array.isArray(item && item.words)) {
+      const words = [];
+      let prev = -1;
+      for (const w of item.words) {
+        const wms = Number(w && w.ms);
+        if (!Number.isFinite(wms) || wms < 0) continue;
+        const wtext = scrub(String((w && w.text) || ""));
+        if (!wtext.replace(/\s/g, "")) continue;
+        if (wms < prev) continue;
+        prev = wms;
+        const word = { ms: Math.round(wms), text: wtext };
+        const wend = Number(w && w.endMs);
+        if (Number.isFinite(wend) && wend >= wms) word.endMs = Math.round(wend);
+        words.push(word);
+        if (words.length >= 120) break;
+      }
+      // spelling check
+      const joined = words.map((w) => w.text).join("").replace(/\s+/g, " ").trim();
+      if (words.length > 0 && joined === value) {
+        line.words = words;
+      }
+    }
+
+    lines.push(line);
   }
 
   lines.sort((a, b) => a.ms - b.ms);
@@ -427,5 +526,72 @@ function fromCodePoint(value, radix) {
     return String.fromCodePoint(code);
   } catch {
     return "";
+  }
+}
+
+async function fetchUnison(song, timeoutMs) {
+  let url = "https://unison.betterlyrics.org/lyrics?";
+  if (song.ids && song.ids.youtube) {
+    url += "v=" + encodeURIComponent(song.ids.youtube);
+  } else {
+    url += "song=" + encodeURIComponent(song.title) + "&artist=" + encodeURIComponent(song.artist);
+    if (song.album) url += "&album=" + encodeURIComponent(song.album);
+    if (song.durationMs) url += "&duration=" + Math.round(song.durationMs / 1000);
+  }
+  try {
+    const response = await kino.fetch(url, { timeoutMs, headers: { Accept: "application/json" } });
+    let body = null;
+    try { body = JSON.parse(response.text()); } catch { body = null; }
+    if (!body || !body.success || !body.data) return null;
+    const data = body.data;
+    const format = data.format === "ttml" ? "ttml" : data.format === "lrc" ? "lrc" : "plain";
+    const text = typeof data.lyrics === "string" ? data.lyrics : "";
+    if (!text) return null;
+    let parsed;
+    if (format === "ttml") parsed = { lines: parseTTML(text) };
+    else if (format === "lrc") parsed = parseLRC(text);
+    else parsed = { plain: cleanPlain(text) };
+    return makeAnswer("Unison", parsed);
+  } catch {
+    return null;
+  }
+}
+
+async function fetchLrcRed(song, timeoutMs) {
+  const q = [song.title, song.artist].filter(Boolean).join(" ");
+  const searchUrl = "https://lrc.red/search.json?q=" + encodeURIComponent(q);
+  try {
+    const res = await kino.fetch(searchUrl, { timeoutMs, headers: { "User-Agent": "JuanLyrics/1.1", Accept: "application/json" } });
+    let body = null;
+    try { body = JSON.parse(res.text()); } catch { body = null; }
+    const hits = body && Array.isArray(body.hits) ? body.hits : [];
+    if (!hits.length) return null;
+    const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+    const titleN = norm(song.title);
+    const artistN = norm(song.artist);
+    const durSec = song.durationMs ? song.durationMs / 1000 : 0;
+    let best = null;
+    for (const h of hits) {
+      if (norm(h.title) !== titleN) continue;
+      if (artistN && norm(h.artist) !== artistN) continue;
+      if (durSec > 0 && Math.abs((h.duration || 0) - durSec) > 3) continue;
+      best = h; break;
+    }
+    if (!best) {
+      for (const h of hits) {
+        if (norm(h.title) === titleN) { best = h; break; }
+      }
+    }
+    if (!best) best = hits[0];
+    if (!best || !best.isrc) return null;
+
+    const ttmlUrl = "https://lrc.red/s/" + encodeURIComponent(best.isrc) + ".ttml";
+    const ttmlRes = await kino.fetch(ttmlUrl, { timeoutMs, headers: { "User-Agent": "JuanLyrics/1.1", Accept: "application/xml,text/xml,*/*" } });
+    const xml = ttmlRes.text();
+    if (!xml || !/<tt\b/i.test(xml)) return null;
+    const parsed = { lines: parseTTML(xml) };
+    return makeAnswer("lrc.red", parsed);
+  } catch {
+    return null;
   }
 }

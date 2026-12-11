@@ -1,14 +1,16 @@
 {
   "id": "better-lyrics",
-  "name": "Better Lyrics",
-  "version": "1.0.1",
+  "name": "JuanLyrics",
+  "version": "1.1.0",
   "apiVersion": 19,
   "entry": "plugin.js",
   "author": "JuandreXter",
   "description": "Letras sincronizadas de Better Lyrics para el reproductor de musica de Kino.",
   "homepage": "https://github.com/JuandreXter/kino-plugin-betterlyrics",
   "hosts": [
-    "api.betterlyrics.org"
+    "api.betterlyrics.org",
+    "unison.betterlyrics.org",
+    "lrc.red"
   ],
   "fetchHosts": "any",
   "capabilities": [
@@ -49,6 +51,6 @@
   "creator": "JuandreXter",
   "signature": {
     "authorKey": "0036d8031405ef39f52a4c120617f46a8db166fa23867367f7ae68360f7e31cd",
-    "value": "5209b9c3a1e14d1f9ffac3ee8b0490b4c818476b4ab9311d0a11c19aa3f4c04c3b2784f74be4a9fffe4096bfbdb2cfd75ea3b912e89030bbcfa35ffaf20a890c"
+    "value": "3e1feaa4d34e2d626c18997c99d027e547e4da4b3012ffcce9ab5b719a636a5e70cab59ef6b864a99161b7d6caa1f7e1e3d6543140df622100b056b563462a0d"
   }
 }

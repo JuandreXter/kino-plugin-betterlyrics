@@ -2,7 +2,7 @@
 // applies them. Node has no window: createKino's `visualBrowser` option is the person ("async (ask) => window result"); everything
 // else -- the request's validation, the hosts, the cookie selection and caps, what is stored and what the script may see -- is here, the
 // same words and numbers as the app (contract.visualBrowser, pinned by the app's parity test).
-import { contract } from "./contract.mjs";
+import { anyFetchRefusal, contract } from "./contract.mjs";
 
 const V = () => contract.visualBrowser;
 const COOKIE_NAME = /^[A-Za-z0-9!#$%&'*+.^_`|~-]+$/;
@@ -25,15 +25,15 @@ export function hostMatches(host, patterns) {
   return patterns.some((p) => (p.startsWith("*.") ? h.endsWith("." + p.slice(2)) : h === p));
 }
 
-/** VisualBrowser.navigationAllowed. */
-export function navigationAllowed(url, declared) {
+/** VisualBrowser.navigationAllowed. [anyHost]: the plugin's fetchHosts "any" is approved, so an undeclared public https host passes too (the hidden pages' rule). */
+export function navigationAllowed(url, declared, anyHost = false) {
   if (typeof url !== "string" || url.length > V().maxUrlChars) return false;
   let u;
   try { u = new URL(url); } catch { return false; }
   if (u.protocol !== "https:" || (u.port !== "" && u.port !== "443")) return false;
   if (u.username || u.password) return false;
   if (isLocalAddress(u.hostname)) return false;
-  return hostMatches(u.hostname, declared);
+  return hostMatches(u.hostname, declared) || (anyHost && anyFetchRefusal(u) === null);
 }
 
 /** VisualBrowser.globMatches: `*` is any run of characters, the rest literal, against the whole address. */
@@ -99,16 +99,46 @@ const names = (raw, where) => {
   return { list: [...out] };
 };
 
+/** VisualBrowser.storageKeys: the localStorage keys of `collect.localStorage` / `doneWhen.localStorage` (no control character). */
+const storageKeys = (raw, where) => {
+  if (raw === undefined || raw === null) return { list: [] };
+  if (!Array.isArray(raw)) return { error: `${where} must be a list of localStorage keys` };
+  if (raw.length > V().maxLocalStorageKeys) return { error: `${where} holds more than ${V().maxLocalStorageKeys} keys` };
+  const out = new Set();
+  for (const n of raw) {
+    if (typeof n !== "string") return { error: `${where} must be a list of localStorage keys` };
+    if (!n || n.length > V().maxLocalStorageKeyChars || /[\u0000-\u001f\u007f]/.test(n)) {
+      return { error: `${where}: "${n.slice(0, 40)}" is not a localStorage key (1 to ${V().maxLocalStorageKeyChars} characters, without control characters)` };
+    }
+    out.add(n);
+  }
+  return { list: [...out] };
+};
+
+/** VisualBrowser.selectLocalStorage: the keys of [names] found in [found], in [names]'s order, cut at maxLocalStorageChars (never in half). */
+export function selectLocalStorage(names, found) {
+  const out = {};
+  let chars = 0;
+  for (const n of names) {
+    const v = found[n];
+    if (typeof v !== "string") continue;
+    if (chars + n.length + v.length > V().maxLocalStorageChars) break;
+    out[n] = v;
+    chars += n.length + v.length;
+  }
+  return out;
+}
+
 /**
  * VisualBrowser.parse: `{ options }` or `{ error }` (the message the app throws as `bad_args`). [declared] the manifest's hosts,
  * [secretSettings] the keys of its password settings.
  */
-export function parseOptions(o, declared, secretSettings) {
+export function parseOptions(o, declared, secretSettings, anyHost = false) {
   const C = V();
   if (o === null || typeof o !== "object" || Array.isArray(o)) return bad("takes { url, title?, doneWhen?, collect?, userAgent?, timeoutMs? }");
   if (typeof o.url !== "string") return bad("url must be a string");
   if (o.url.length > C.maxUrlChars) return bad(`url is over ${C.maxUrlChars} characters`);
-  if (!navigationAllowed(o.url, declared)) return bad("url must be https on a host listed in the plugin's manifest hosts");
+  if (!navigationAllowed(o.url, declared, anyHost)) return bad("url must be https on a declared host, or on any public host when fetchHosts any is approved");
   let title = null;
   if (o.title !== undefined && o.title !== null) {
     if (typeof o.title !== "string") return bad("title must be a string");
@@ -116,12 +146,15 @@ export function parseOptions(o, declared, secretSettings) {
     if (refusedTitleChar(o.title)) return bad("title holds a control or formatting character");
     title = o.title.trim() || null;
   }
-  let doneCookies = [], doneUrlMatches = null;
+  let doneCookies = [], doneLocalStorage = [], doneUrlMatches = null;
   if (o.doneWhen !== undefined && o.doneWhen !== null) {
     if (typeof o.doneWhen !== "object" || Array.isArray(o.doneWhen)) return bad("doneWhen must be an object");
     const r = names(o.doneWhen.cookies, "doneWhen.cookies");
     if (r.error) return bad(r.error);
     doneCookies = r.list;
+    const rs = storageKeys(o.doneWhen.localStorage, "doneWhen.localStorage");
+    if (rs.error) return bad(rs.error);
+    doneLocalStorage = rs.list;
     const m = o.doneWhen.urlMatches;
     if (m !== undefined && m !== null) {
       if (typeof m !== "string") return bad("doneWhen.urlMatches must be a string");
@@ -129,13 +162,16 @@ export function parseOptions(o, declared, secretSettings) {
       doneUrlMatches = m;
     }
   }
-  let collectCookies = [], html = false, finalUrl = false, storeAs = null;
+  let collectCookies = [], collectLocalStorage = [], html = false, finalUrl = false, storeAs = null;
   if (o.collect !== undefined && o.collect !== null) {
     const c = o.collect;
     if (typeof c !== "object" || Array.isArray(c)) return bad("collect must be an object");
     const r = names(c.cookies, "collect.cookies");
     if (r.error) return bad(r.error);
     collectCookies = r.list;
+    const rl = storageKeys(c.localStorage, "collect.localStorage");
+    if (rl.error) return bad(rl.error);
+    collectLocalStorage = rl.list;
     if (c.html !== undefined && c.html !== null) { if (typeof c.html !== "boolean") return bad("collect.html must be true or false"); html = c.html; }
     if (c.finalUrl !== undefined && c.finalUrl !== null) { if (typeof c.finalUrl !== "boolean") return bad("collect.finalUrl must be true or false"); finalUrl = c.finalUrl; }
     if (c.storeAs !== undefined && c.storeAs !== null) {
@@ -180,7 +216,7 @@ export function parseOptions(o, declared, secretSettings) {
     if (typeof o.timeoutMs !== "number" || Number.isNaN(o.timeoutMs)) return bad("timeoutMs must be a number");
     timeoutMs = Math.trunc(Math.min(C.maxTimeoutMs, Math.max(C.minTimeoutMs, o.timeoutMs)));
   }
-  return { options: { url: o.url, title, doneCookies, doneUrlMatches, collectCookies, collectHtml: html, collectFinalUrl: finalUrl, storeAs, userAgent, timeoutMs, hasDoneWhen: doneCookies.length > 0 || doneUrlMatches !== null } };
+  return { options: { url: o.url, title, doneCookies, doneUrlMatches, doneLocalStorage, collectCookies, collectLocalStorage, collectHtml: html, collectFinalUrl: finalUrl, storeAs, userAgent, timeoutMs, hasDoneWhen: doneCookies.length > 0 || doneUrlMatches !== null || doneLocalStorage.length > 0 } };
 }
 
 /**
@@ -201,7 +237,7 @@ export function cutForSettings(text, limits) {
 }
 
 /**
- * PluginVisualBrowser.answer: what the script gets from the window's result [r] `{ status, finalUrl?, cookies?, html? }`; with
+ * PluginVisualBrowser.answer: what the script gets from the window's result [r] `{ status, finalUrl?, cookies?, html?, localStorage? }`; with
  * storeAs, [store] is called with (pieces, then) -- pieces is `{ setting: text }` for `setting` then each `spill` setting (empty strings
  * for the ones the text does not reach), the kit's stand-in for the app's ONE save after the call;
  * [then] is `{ event, arg: { stored: [names] } }` when `storeAs.thenEvent` was given and [fromScreen] (the call is a plugin
@@ -213,6 +249,8 @@ export function answerFor(options, r, store, secretMaxChars, fromScreen = false)
   const out = { status };
   if (options.collectFinalUrl && typeof r.finalUrl === "string") out.finalUrl = r.finalUrl;
   if (options.collectHtml && status === "done" && typeof r.html === "string") out.html = r.html.slice(0, C.maxHtmlChars);
+  // The page's own localStorage, only the keys named and only for `done`; the script gets the values (storeAs keeps to the cookies).
+  if (status === "done" && options.collectLocalStorage.length) out.localStorage = selectLocalStorage(options.collectLocalStorage, r.localStorage || {});
   if (status === "done" && options.collectCookies.length) {
     const cookies = {};
     for (const [k, v] of Object.entries(r.cookies || {})) if (options.collectCookies.includes(k) && typeof v === "string") cookies[k] = v;
