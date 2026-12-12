@@ -21,19 +21,20 @@ export async function lyrics(query) {
   let transient = false;
   let definitive = false;
 
-  const primary = await attempt("/getLyrics", params, apiKey, PRIMARY_TIMEOUT_MS);
+  // The three providers run at once: Kino gives a plugin-protocol call about 10 s, and one provider after another could pass it.
+  const [primary, unisonAnswer, lrcRedAnswer] = await Promise.all([
+    attempt("/getLyrics", params, apiKey, PRIMARY_TIMEOUT_MS),
+    // Unison (crowdsourced, word-synced TTML)
+    fetchUnison(song, FALLBACK_TIMEOUT_MS),
+    // lrc.red (word-synced TTML)
+    fetchLrcRed(song, FALLBACK_TIMEOUT_MS),
+  ]);
   if (primary.status === 429) rateLimited = true;
   if (isTransient(primary)) transient = true;
   if (hasDefinitiveAnswer(primary)) definitive = true;
   const primaryAnswer = answerFrom(primary, "Better Lyrics", "ttml", song);
   if (primaryAnswer) answers.push({ answer: primaryAnswer, priority: 0 });
-
-  // Unison (crowdsourced, word-synced TTML)
-  const unisonAnswer = await fetchUnison(song, FALLBACK_TIMEOUT_MS);
   if (unisonAnswer) answers.push({ answer: unisonAnswer, priority: 1 });
-
-  // lrc.red (word-synced TTML)
-  const lrcRedAnswer = await fetchLrcRed(song, FALLBACK_TIMEOUT_MS);
   if (lrcRedAnswer) answers.push({ answer: lrcRedAnswer, priority: 2 });
 
   const fallbacks = await Promise.all([
